@@ -2,9 +2,9 @@ import type { Dictionary } from "../types"
 
 export const id: Dictionary = {
     meta: {
-        title: "Wendy Alfando — Business Analyst · RPA & Quality Assurance",
+        title: "Wendy Alfando — Business Analyst · RPA & Internal Tools",
         description:
-            "Portofolio Wendy Alfando, Junior Business Analyst di PT Uniair Indotama Cargo: analisis kebutuhan, implementasi RPA, dan quality assurance. Lulusan Sistem Informasi BINUS, Summa Cum Laude.",
+            "Portofolio Wendy Alfando, Junior Business Analyst di PT Uniair Indotama Cargo: analisis kebutuhan, otomasi RPA, tools internal berbasis AI, dan quality assurance. Lulusan Sistem Informasi BINUS, Summa Cum Laude.",
         blogTitle: "Blog",
         blogDescription: "Catatan Wendy Alfando seputar business analysis, RPA, dan karier.",
     },
@@ -24,7 +24,7 @@ export const id: Dictionary = {
         skipToContent: "Langsung ke konten",
     },
     hero: {
-        kicker: "Business Analyst · RPA & Quality Assurance",
+        kicker: "Business Analyst · RPA & Internal Tools",
         typing: ["Business Analyst", "RPA Specialist", "QA Tester", "Problem Solver"],
         headline: {
             before: "Mengubah proses manual yang berulang menjadi ",
@@ -32,7 +32,7 @@ export const id: Dictionary = {
             after: " yang terdokumentasi dan teruji.",
         },
         summary:
-            "Junior Business Analyst di PT Uniair Indotama Cargo. Saya memimpin analisis kebutuhan untuk 5+ proyek RPA, menyusun BRD dan flowchart, serta menjalankan QA testing untuk sistem internal. Lulusan S1 Sistem Informasi BINUS dengan predikat Summa Cum Laude.",
+            "Junior Business Analyst di PT Uniair Indotama Cargo. Saya menganalisis kebutuhan proyek RPA, membangun bot otomasi dan tools internal, termasuk InRecap, aplikasi notulen rapat AI yang kini ada di App Store dan Google Play, serta menjalankan QA testing. Lulusan S1 Sistem Informasi BINUS dengan predikat Summa Cum Laude.",
         ctaPrimary: "Lihat studi kasus",
         ctaCv: "Unduh CV",
         photoAlt: "Foto Wendy Alfando",
@@ -49,7 +49,7 @@ export const id: Dictionary = {
         title: "Menjembatani kebutuhan bisnis dan tim teknis",
         paragraphs: [
             "Saya senang membedah proses bisnis: memahami cara kerja yang berjalan sekarang, menemukan bagian yang lambat atau rawan salah, lalu merancang solusinya bersama tim teknis.",
-            "Sejak Februari 2024 saya bekerja di PT Uniair Indotama Cargo, dimulai sebagai Business Analyst Intern dan kini sebagai Junior Business Analyst. Sehari-hari saya menggali kebutuhan pengguna, memetakan proses, menulis Business Requirement Document, dan menguji bahwa sistem yang dibangun benar-benar sesuai kebutuhan.",
+            "Sejak Februari 2024 saya bekerja di PT Uniair Indotama Cargo, dimulai sebagai Business Analyst Intern dan kini sebagai Junior Business Analyst. Selain menggali kebutuhan, memetakan proses, dan menulis Business Requirement Document, sekarang saya juga membangun sendiri bot otomasi dan tools internal, dari uploader dokumen pajak sampai sistem notulen rapat berbasis AI.",
             "Bagian yang paling saya nikmati: mengubah data dan proses yang rumit menjadi insight yang jelas dan bisa langsung ditindaklanjuti tim.",
         ],
         focusTitle: "Fokus kerja",
@@ -62,9 +62,9 @@ export const id: Dictionary = {
             },
             {
                 icon: "automation",
-                title: "Otomasi proses dengan RPA",
+                title: "Otomasi proses & tools internal",
                 description:
-                    "Memilih proses yang repetitif dan berbasis aturan, menimbang cost-benefit, lalu menyusun requirement bot sampai siap diimplementasikan.",
+                    "Memilih proses yang repetitif dan berbasis aturan, menimbang cost-benefit, lalu menyusun requirement bot atau membangunnya sendiri.",
             },
             {
                 icon: "quality",
@@ -84,11 +84,12 @@ export const id: Dictionary = {
                 company: "PT Uniair Indotama Cargo",
                 start: "2025-04",
                 points: [
-                    "Memimpin analisis kebutuhan untuk 5+ proyek implementasi RPA, dari pemetaan proses hingga requirement untuk tim developer.",
-                    "Ikut memangkas waktu proses hingga 70% dan meningkatkan akurasi operasional lewat otomasi pekerjaan yang repetitif.",
-                    "Menganalisis kebutuhan bisnis dan menyajikan insight untuk mendukung pengambilan keputusan.",
+                    "Memimpin analisis kebutuhan untuk 5+ proyek RPA yang memangkas waktu proses hingga 70%, dari pemetaan proses hingga requirement untuk tim developer.",
+                    "Membangun InRecap, aplikasi notulen rapat berbasis AI (web, bot rapat, Android, dan iOS) yang kini tersedia di App Store dan Google Play, ±10× lebih hemat per jam rekaman dari layanan yang digantikannya.",
+                    "Berkontribusi ±600 commit ke platform RPA internal tim, di backend dan portalnya: tata letak portal baru, integrasi ke ERP, modul kasir, pelacak jadwal kapal, ekstraksi dokumen berbasis AI, dan monitoring.",
+                    "Membangun bot RPA untuk pemantauan adopsi sistem di 3 cabang dan unggahan massal ±2.400 dokumen e-Bupot per bulan.",
                 ],
-                tags: ["RPA", "Requirements", "Process mapping"],
+                tags: ["RPA", "AI", "Next.js", "Laravel", "Playwright"],
             },
             {
                 role: "Business Analyst Intern",
@@ -108,30 +109,168 @@ export const id: Dictionary = {
         eyebrow: "Studi kasus",
         title: "Proyek yang pernah saya kerjakan",
         subtitle:
-            "Semua proyek dikerjakan di PT Uniair Indotama Cargo. Detail internal perusahaan sengaja tidak ditampilkan.",
-        featuredLabel: "Studi kasus utama",
-        labels: { context: "Konteks", role: "Peran saya", approach: "Pendekatan", result: "Hasil" },
-        storyLink: "Baca cerita lengkapnya di blog",
-        featured: {
-            title: "Analisis & implementasi RPA untuk proses operasional",
-            context:
-                "Banyak proses operasional masih dikerjakan manual: berulang, berbasis aturan, memakan waktu, dan rawan salah input.",
-            role: "Business Analyst yang memimpin analisis untuk 5+ proyek RPA.",
-            approach: [
-                "Process discovery dan wawancara stakeholder untuk memetakan proses as-is.",
-                "Memilih proses yang layak diotomasi lewat cost-benefit analysis.",
-                "Menuangkan alur dan aturan bisnis ke BRD serta flowchart sebagai requirement untuk tim developer.",
-            ],
-            result:
-                "Requirement 5+ proyek RPA berhasil diserahkan ke tim developer. Waktu proses berkurang hingga 70% dan akurasi operasional meningkat.",
-            metrics: [
-                { value: "5+", label: "proyek RPA" },
-                { value: "70%", label: "pengurangan waktu proses tertinggi" },
-                { value: "10+", label: "proses bisnis terdokumentasi" },
-            ],
-            storySlug: "rpa-menghemat-waktu",
+            "Proyek di PT Uniair Indotama Cargo. Detail internal perusahaan, seperti nama sistem, data, dan pelanggan, sengaja tidak ditampilkan.",
+        aiNote:
+            "Sebagian besar proyek terbaru saya kembangkan bersama AI coding assistant: saya yang menentukan kebutuhan, mereview, menguji, dan merilisnya.",
+        labels: {
+            context: "Konteks",
+            role: "Peran saya",
+            approach: "Pendekatan",
+            result: "Hasil",
+            pipeline: "Alur kerja",
+            features: "Fitur utama",
+            stack: "Teknologi",
+            before: "Sebelum",
+            after: "Sesudah",
         },
-        items: [
+        storyLink: "Baca cerita lengkapnya di blog",
+        detailLink: "Lihat detail project",
+        demoNote: "Screenshot aplikasi asli, diisi data demo",
+        featured: {
+            badge: "Proyek unggulan · Produk publik",
+            title: "InRecap — notulen rapat otomatis berbasis AI",
+            tagline:
+                "Rekaman rapat masuk, lalu keluar notulen yang tiap poinnya bisa diputar ulang. Berawal dari tool internal, sekarang ada di App Store dan Google Play.",
+            context:
+                "Notulen rapat dulu diketik manual ke template Word, lalu beralih ke layanan SaaS yang ditagih per jam rekaman. Saya membangun penggantinya untuk kantor, yang lalu berkembang jadi produk untuk perusahaan lain.",
+            role: "Analis dan developer utama: kebutuhan, aplikasi web, bot rapat, aplikasi Android dan iOS, pengujian, hingga rilis. Sejak akhir Oktober ada satu rekan developer.",
+            pipeline: [
+                { title: "Rekam", description: "Bot ikut rapat online, rekam langsung dari HP, atau unggah file hingga 500 MB." },
+                { title: "Transkrip", description: "Audio dinormalisasi, lalu ditranskrip lengkap dengan pemisahan pembicara." },
+                { title: "Koreksi", description: "Glosarium istilah kantor dan nama pembicara dipakai untuk merapikan transkrip." },
+                {
+                    title: "Notulen",
+                    description: "AI menyusun keputusan, action item (PIC dan tenggat), serta pertanyaan terbuka; setiap timestamp dicek ke transkrip.",
+                },
+                { title: "Bagikan", description: "Dikirim ke peserta, diekspor ke Word, Excel, atau PowerPoint, dan bisa dicari lintas rapat." },
+            ],
+            features: [
+                "Tanya-jawab per rapat yang wajib menyertakan timestamp sumber",
+                "Pencarian lintas rapat yang langsung menunjuk momen tertentu",
+                "Satu basis data per perusahaan, jadi data antar perusahaan tidak pernah bercampur",
+                "Rapat privat, jejak audit, dan retensi data mengikuti UU PDP",
+                "Aplikasi web, Android, dan iOS, dalam dua bahasa",
+            ],
+            metrics: [
+                { value: "10×", label: "lebih hemat biaya per jam rekaman dibanding layanan yang digantikannya" },
+                { value: "3,5–6 mnt", label: "untuk memproses rapat 48–71 menit" },
+                { value: "115", label: "suite tes otomatis" },
+            ],
+            stack: ["Next.js 16", "React 19", "TypeScript", "SQLite + FTS5", "Playwright", "ffmpeg", "Gemini API", "Flutter"],
+            note: "Transkripsi dan ringkasan memakai API AI pihak ketiga. Kode tidak dipublikasikan.",
+            detailSlug: "inrecap",
+        },
+        product: {
+            category: "Produk pribadi · Berdua",
+            title: "Pondo — tagihan dan pengingat sewa kost",
+            summary:
+                "Aplikasi web buat pemilik kost, kontrakan, dan apartemen. Tagihan dibuat otomatis tiap bulan, pengingat WhatsApp disiapkan, dan yang telat langsung kelihatan. Sudah live dan bisa dicoba gratis.",
+            highlights: [
+                "Tagihan otomatis dari draf sampai kwitansi, dengan status Lunas, Menunggu, dan Telat",
+                "Flowchart dan ERD 16 tabel sebagai dokumentasi alurnya",
+                "Dua bahasa, masuk dengan Google, dan nyaman dipakai dari HP",
+            ],
+            stack: ["React", "TypeScript", "Cloudflare Workers", "Neon Postgres"],
+            detailSlug: "pondo",
+        },
+        automationTitle: "Otomasi & RPA",
+        automation: [
+            {
+                category: "Analisis bisnis · RPA",
+                title: "Analisis & implementasi 5+ proyek RPA",
+                summary:
+                    "Memetakan proses operasional yang manual dan berulang, memilih yang layak diotomasi lewat cost-benefit analysis, lalu menuangkannya ke BRD dan flowchart untuk tim developer.",
+                highlights: [
+                    "Process discovery dan wawancara stakeholder untuk memetakan proses as-is",
+                    "Requirement 5+ proyek RPA diserahkan ke tim developer",
+                    "10+ proses bisnis terdokumentasi sebagai dasar otomasi",
+                ],
+                metric: { value: "70%", label: "pengurangan waktu proses tertinggi" },
+                stack: ["BRD", "Flowchart", "Cost-benefit analysis"],
+                storySlug: "rpa-menghemat-waktu",
+                comparison: {
+                    title: "Contoh dari blog: rekonsiliasi data",
+                    rows: [
+                        { label: "Waktu proses", before: "8 jam per hari", after: "2–3 jam" },
+                        { label: "Tingkat error", before: "5–8%", after: "< 0,1%" },
+                        { label: "Dikerjakan oleh", before: "3 orang, manual", after: "Robot, 24/7" },
+                    ],
+                },
+            },
+            {
+                category: "Kontribusi tim · Platform RPA",
+                title: "Platform RPA internal: integrasi, robot, dan monitoring",
+                summary:
+                    "Kontribusi di backend dan portal platform RPA internal yang dikembangkan tim sejak 2024: tata letak portal baru, integrasi ke ERP, modul kasir yang menggantikan bot desktop lama, pelacak jadwal kapal, dashboard, dan monitoring.",
+                highlights: [
+                    "Papan Kesehatan Modul, event log bersama, dan heartbeat untuk memantau semua RPA",
+                    "Tata letak portal baru (Semesta) dengan pencarian menu dan orang serta lima varian warna",
+                    "Robot yang membandingkan jadwal kapal dengan ERP dan mengirim email kalau ada yang berubah",
+                    "Menulis versi pertama knowledge base untuk chatbot RPA, mencakup ±30 modul",
+                ],
+                metric: { value: "±600", label: "commit di backend dan portal, Agustus–Desember 2026" },
+                stack: ["Laravel", "PHP", "MySQL", "Blade · Bootstrap", "Next.js", "Playwright", "OpenAI API"],
+                detailSlug: "rpa-platform",
+            },
+            {
+                category: "Bot RPA",
+                title: "Bot pemantau adopsi sistem & reminder otomatis",
+                summary:
+                    "Dua bot dan sepasang kartu dashboard yang menggantikan rekap manual bulanan: menarik log pemakaian, menghitung status tiap pengguna terhadap target 60%, memperbarui dashboard dan workbook, lalu mengirim email pengingat.",
+                highlights: [
+                    "Memantau 3 cabang dan berjalan otomatis tiap 5 menit",
+                    "Status dari database cocok dengan hitungan manual untuk 135 dari 138 pengguna",
+                    "279 rumus di workbook bersama tetap utuh setelah diperbarui bot",
+                ],
+                metric: { value: "±25 dtk", label: "untuk menarik ±30 ribu baris log bulanan" },
+                stack: ["Node.js", "Puppeteer", "SQL Server", "SheetJS", "Nodemailer", "Task Scheduler"],
+                detailSlug: "adoption-bots",
+            },
+            {
+                category: "Bot RPA · Pajak",
+                title: "Uploader massal bukti potong e-Bupot",
+                summary:
+                    "Mengunggah ±2.400 PDF bukti potong per bulan ke sistem RPA, menggantikan unggah manual 50 file per putaran (49 putaran sebulan) yang sempat meninggalkan data duplikat.",
+                highlights: [
+                    "Aman dijalankan ulang: duplikat dideteksi lewat nama, ukuran, lalu hash SHA-256",
+                    "Batch dengan retry, karantina file bermasalah, dan progres tersimpan sehingga bisa dilanjutkan",
+                    "Uji lokal satu bulan penuh: 2.360 file dalam 4 menit 37 detik, tanpa gagal",
+                ],
+                metric: { value: "112 ms", label: "per file pada uji lokal" },
+                stack: ["Node.js", "Fetch API", "SHA-256", "Batch script"],
+                detailSlug: "ebupot-uploader",
+            },
+            {
+                category: "Kontribusi tim · QA & otomasi",
+                title: "Robot pengecekan billing pengiriman",
+                summary:
+                    "Aplikasi tim untuk mencocokkan biaya pengiriman dengan kuotasi resmi, melengkapi biaya yang kurang lewat robot browser, lalu membuat invoice. Kontribusi saya fokus pada akurasi pencocokan dan keandalan proses.",
+                highlights: [
+                    "Perbaikan mesin pencocokan biaya, termasuk penanganan PPN dan konversi USD",
+                    "Aksi massal, audit trail, status antrean yang akurat, dan validasi ulang",
+                    "Menulis 49 dari 96 test otomatis di proyek ini",
+                ],
+                metric: { value: "49", label: "test otomatis yang saya tulis" },
+                stack: ["Laravel", "PHPUnit", "SQL Server", "Playwright"],
+                detailSlug: "billing-check",
+            },
+            {
+                category: "Dokumentasi · Otomasi",
+                title: "Video tutorial RPA yang direkam otomatis",
+                summary:
+                    "Satu file skenario berisi naskah dan langkah klik. Alat ini lalu merekam layar, membuat narasi dan subtitle, dan menggabungkannya jadi video yang siap dipasang di User Manual.",
+                highlights: [
+                    "Kursor, sorotan tombol, narasi, dan subtitle dibuat dari satu naskah yang sama",
+                    "Tombol yang menjalankan robot cuma disorot, tidak diklik, dan data pengguna lain di-blur",
+                    "Suara dan subtitle bisa diganti tanpa merekam ulang layarnya",
+                ],
+                metric: { value: "33", label: "video tutorial RPA yang sudah direkam" },
+                stack: ["Node.js", "Playwright", "ffmpeg", "C#"],
+                previewMockup: "video-tutorial",
+            },
+        ],
+        qaTitle: "Quality assurance",
+        qa: [
             {
                 category: "Quality assurance",
                 title: "QA & testing HRIS UniairOne",
@@ -216,6 +355,22 @@ export const id: Dictionary = {
             "Security testing",
             "Evaluasi UI/UX",
         ],
+        techTitle: "Teknologi yang dipakai di proyek",
+        tech: [
+            "TypeScript",
+            "Next.js",
+            "React",
+            "Node.js",
+            "PHP / Laravel",
+            "Python",
+            "SQL (MySQL, SQL Server, SQLite)",
+            "Playwright",
+            "Puppeteer",
+            "Flutter",
+            "Gemini & OpenAI API",
+            "Telegram Bot API",
+            "Git",
+        ],
     },
     education: {
         eyebrow: "Pendidikan",
@@ -290,7 +445,7 @@ export const id: Dictionary = {
         writtenBy: "Ditulis oleh",
     },
     footer: {
-        tagline: "Business Analyst · RPA & Quality Assurance",
+        tagline: "Business Analyst · RPA & Internal Tools",
         navTitle: "Navigasi",
         linksTitle: "Tautan",
         cv: "Unduh CV",
@@ -312,5 +467,36 @@ export const id: Dictionary = {
     },
     splash: {
         label: "Portofolio",
+    },
+    projectPage: {
+        back: "Kembali ke studi kasus",
+        problem: "Masalahnya",
+        role: "Yang saya kerjakan",
+        flow: "Cara kerjanya",
+        shots: "Tampilan",
+        decisions: "Keputusan penting",
+        results: "Hasil",
+        stack: "Teknologi",
+        more: "Studi kasus lainnya",
+        dummyBadge: "Data dummy",
+        swipeHint: "Geser untuk melihat layar lainnya",
+    },
+    cv: {
+        title: "CV",
+        description: "CV Wendy Alfando, Junior Business Analyst di PT Uniair Indotama Cargo.",
+        summary:
+            "Junior Business Analyst dengan pengalaman {years}+ tahun di PT Uniair Indotama Cargo, di bidang analisis kebutuhan, otomasi proses (RPA), dan quality assurance. Terbiasa memetakan proses bisnis, menulis BRD, menguji sistem, dan membangun tools berbasis AI, termasuk InRecap, aplikasi notulen rapat yang kini ada di App Store dan Google Play. Lulusan S1 Sistem Informasi BINUS University, Summa Cum Laude (IPK 3,91).",
+        sections: {
+            summary: "Ringkasan",
+            experience: "Pengalaman kerja",
+            projects: "Proyek pilihan",
+            education: "Pendidikan",
+            certifications: "Sertifikasi",
+            skills: "Keahlian",
+            organizations: "Organisasi & kepemimpinan",
+        },
+        download: "Unduh PDF",
+        print: "Cetak",
+        viewOnline: "Lihat CV online",
     },
 }

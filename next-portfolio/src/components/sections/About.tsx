@@ -1,6 +1,7 @@
 import { Bot, ClipboardCheck, FileSearch } from "lucide-react"
 import SectionHeading from "@/components/ui/SectionHeading"
 import type { Dictionary, FocusIcon } from "@/content/types"
+import { sectionClassName, type SectionSlot } from "./slot"
 
 const focusIcons: Record<FocusIcon, typeof Bot> = {
     requirements: FileSearch,
@@ -8,14 +9,14 @@ const focusIcons: Record<FocusIcon, typeof Bot> = {
     quality: ClipboardCheck,
 }
 
-export default function About({ dict }: { dict: Dictionary }) {
+export default function About({ dict, index, tinted }: { dict: Dictionary } & SectionSlot) {
     const { about } = dict
 
     return (
-        <section id="about" aria-labelledby="about-title" className="scroll-mt-20 py-20 md:py-28">
+        <section id="about" aria-labelledby="about-title" className={sectionClassName(tinted)}>
             <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
                 <div className="reveal">
-                    <SectionHeading index={1} eyebrow={about.eyebrow} title={about.title} titleId="about-title" />
+                    <SectionHeading index={index} eyebrow={about.eyebrow} title={about.title} titleId="about-title" />
                     <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
                         {about.paragraphs.map((paragraph) => (
                             <p key={paragraph}>{paragraph}</p>

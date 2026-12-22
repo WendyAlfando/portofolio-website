@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       // URLs from the previous single-language version of the site
       { source: "/blog", destination: "/id/blog", permanent: true },
       { source: "/blog/:slug", destination: "/id/blog/:slug", permanent: true },
+      { source: "/CV_Wendy_Alfando.pdf", destination: "/cv/Wendy-Alfando-CV-EN.pdf", permanent: true },
     ];
   },
   async headers() {

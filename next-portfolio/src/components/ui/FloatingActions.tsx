@@ -40,7 +40,7 @@ export default function FloatingActions({ whatsappHref, labels }: { whatsappHref
     }, [])
 
     return (
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end justify-between gap-4 p-4 sm:p-6">
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 print:hidden flex items-end justify-between gap-4 p-4 sm:p-6">
             <div className={`flex items-end gap-3 transition duration-500 ${showWhatsApp ? shownClass : hiddenClass}`}>
                 <a
                     href={whatsappHref}

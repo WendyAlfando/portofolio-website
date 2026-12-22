@@ -3,15 +3,16 @@ import SectionHeading from "@/components/ui/SectionHeading"
 import { certifications } from "@/content/profile"
 import type { Dictionary } from "@/content/types"
 import { formatMonthYear, type Locale } from "@/lib/i18n"
+import { sectionClassName, type SectionSlot } from "./slot"
 
-export default function Education({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export default function Education({ lang, dict, index, tinted }: { lang: Locale; dict: Dictionary } & SectionSlot) {
     const { education } = dict
 
     return (
-        <section id="education" aria-labelledby="education-title" className="scroll-mt-20 py-20 md:py-28">
+        <section id="education" aria-labelledby="education-title" className={sectionClassName(tinted)}>
             <div className="mx-auto max-w-6xl px-6">
                 <SectionHeading
-                    index={5}
+                    index={index}
                     eyebrow={education.eyebrow}
                     title={education.title}
                     titleId="education-title"

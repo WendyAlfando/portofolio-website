@@ -3,8 +3,9 @@ import SectionHeading from "@/components/ui/SectionHeading"
 import { profile } from "@/content/profile"
 import type { Dictionary } from "@/content/types"
 import ContactForm from "./ContactForm"
+import { sectionClassName, type SectionSlot } from "./slot"
 
-export default function Contact({ dict }: { dict: Dictionary }) {
+export default function Contact({ dict, index, tinted }: { dict: Dictionary } & SectionSlot) {
     const { contact } = dict
     const channels = [
         { icon: Mail, label: contact.channels.email, value: profile.email, href: `mailto:${profile.email}` },
@@ -21,12 +22,12 @@ export default function Contact({ dict }: { dict: Dictionary }) {
     ]
 
     return (
-        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 py-20 md:py-28">
+        <section id="contact" aria-labelledby="contact-title" className={sectionClassName(tinted)}>
             <div className="mx-auto max-w-6xl px-6">
                 <div className="reveal grid overflow-hidden rounded-3xl border border-slate-200 bg-white lg:grid-cols-[1fr_1.15fr] dark:border-white/10 dark:bg-white/[0.03]">
                     <div className="p-6 sm:p-8 md:p-12">
                         <SectionHeading
-                            index={7}
+                            index={index}
                             eyebrow={contact.eyebrow}
                             title={contact.title}
                             subtitle={contact.subtitle}

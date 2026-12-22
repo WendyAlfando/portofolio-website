@@ -2,9 +2,9 @@ import type { Dictionary } from "../types"
 
 export const en: Dictionary = {
     meta: {
-        title: "Wendy Alfando — Business Analyst · RPA & Quality Assurance",
+        title: "Wendy Alfando — Business Analyst · RPA & Internal Tools",
         description:
-            "Portfolio of Wendy Alfando, Junior Business Analyst at PT Uniair Indotama Cargo: requirements analysis, RPA implementation, and quality assurance. Information Systems graduate from BINUS University, Summa Cum Laude.",
+            "Portfolio of Wendy Alfando, Junior Business Analyst at PT Uniair Indotama Cargo: requirements analysis, RPA automation, AI-powered internal tools, and quality assurance. Information Systems graduate from BINUS University, Summa Cum Laude.",
         blogTitle: "Blog",
         blogDescription: "Notes by Wendy Alfando on business analysis, RPA, and careers.",
     },
@@ -24,7 +24,7 @@ export const en: Dictionary = {
         skipToContent: "Skip to content",
     },
     hero: {
-        kicker: "Business Analyst · RPA & Quality Assurance",
+        kicker: "Business Analyst · RPA & Internal Tools",
         typing: ["Business Analyst", "RPA Specialist", "QA Tester", "Problem Solver"],
         headline: {
             before: "Turning manual, repetitive processes into ",
@@ -32,7 +32,7 @@ export const en: Dictionary = {
             after: " that are documented and tested.",
         },
         summary:
-            "Junior Business Analyst at PT Uniair Indotama Cargo. I lead requirements analysis for 5+ RPA projects, write BRDs and process flowcharts, and run QA testing for internal systems. Information Systems graduate from BINUS University, Summa Cum Laude.",
+            "Junior Business Analyst at PT Uniair Indotama Cargo. I analyze requirements for RPA projects, build automation bots and internal tools, including InRecap, an AI meeting-minutes app now on the App Store and Google Play, and run QA testing. Information Systems graduate from BINUS University, Summa Cum Laude.",
         ctaPrimary: "View case studies",
         ctaCv: "Download CV",
         photoAlt: "Portrait of Wendy Alfando",
@@ -49,7 +49,7 @@ export const en: Dictionary = {
         title: "Bridging business needs and technical teams",
         paragraphs: [
             "I enjoy taking business processes apart: understanding how work gets done today, finding the steps that are slow or error-prone, and designing the fix together with the technical team.",
-            "I joined PT Uniair Indotama Cargo in February 2024, first as a Business Analyst Intern and now as a Junior Business Analyst. Day to day, I gather user requirements, map processes, write Business Requirement Documents, and test that what gets built actually meets those needs.",
+            "I joined PT Uniair Indotama Cargo in February 2024, first as a Business Analyst Intern and now as a Junior Business Analyst. Besides gathering requirements, mapping processes, and writing Business Requirement Documents, I now build automation bots and internal tools myself, from a tax-document uploader to an AI meeting-minutes system.",
             "The part I enjoy most is turning complex data and processes into clear insights a team can act on right away.",
         ],
         focusTitle: "What I focus on",
@@ -62,9 +62,9 @@ export const en: Dictionary = {
             },
             {
                 icon: "automation",
-                title: "Process automation with RPA",
+                title: "Process automation & internal tools",
                 description:
-                    "Picking repetitive, rule-based processes, weighing cost against benefit, and specifying bot requirements through to implementation.",
+                    "Picking repetitive, rule-based processes, weighing cost against benefit, and specifying the bot or building it myself.",
             },
             {
                 icon: "quality",
@@ -84,11 +84,12 @@ export const en: Dictionary = {
                 company: "PT Uniair Indotama Cargo",
                 start: "2025-04",
                 points: [
-                    "Lead requirements analysis for 5+ RPA implementation projects, from process mapping to developer-ready requirements.",
-                    "Helped cut process time by up to 70% and improve operational accuracy by automating repetitive work.",
-                    "Analyze business needs and present insights that support decision-making.",
+                    "Lead requirements analysis for 5+ RPA projects that cut process time by up to 70%, from process mapping to developer-ready requirements.",
+                    "Built InRecap, an AI meeting-minutes app (web, meeting bot, Android, and iOS) now available on the App Store and Google Play, at about 10× less per recorded hour than the service it replaced.",
+                    "Contributed about 600 commits to the team's internal RPA platform, across its backend and portal: a new portal layout, ERP integrations, cashier modules, vessel schedule tracking, AI document extraction, and monitoring.",
+                    "Built RPA bots that track system adoption across 3 branches and bulk-upload about 2,400 e-Bupot tax documents a month.",
                 ],
-                tags: ["RPA", "Requirements", "Process mapping"],
+                tags: ["RPA", "AI", "Next.js", "Laravel", "Playwright"],
             },
             {
                 role: "Business Analyst Intern",
@@ -107,30 +108,169 @@ export const en: Dictionary = {
     projects: {
         eyebrow: "Case studies",
         title: "Selected work",
-        subtitle: "All projects were done at PT Uniair Indotama Cargo. Internal company details are intentionally left out.",
-        featuredLabel: "Featured case study",
-        labels: { context: "Context", role: "My role", approach: "Approach", result: "Outcome" },
-        storyLink: "Read the full story on the blog (in Indonesian)",
-        featured: {
-            title: "RPA analysis & implementation for operational processes",
-            context:
-                "Many operational processes were still done by hand: repetitive, rule-based, time-consuming, and prone to input errors.",
-            role: "Business Analyst leading the analysis for 5+ RPA projects.",
-            approach: [
-                "Process discovery and stakeholder interviews to map the as-is process.",
-                "Selecting the processes worth automating through cost-benefit analysis.",
-                "Capturing flows and business rules in BRDs and flowcharts as requirements for the developers.",
-            ],
-            result:
-                "Delivered requirements for 5+ RPA projects to the development team. Process time dropped by up to 70% and operational accuracy improved.",
-            metrics: [
-                { value: "5+", label: "RPA projects" },
-                { value: "70%", label: "largest cut in process time" },
-                { value: "10+", label: "business processes documented" },
-            ],
-            storySlug: "rpa-menghemat-waktu",
+        subtitle:
+            "Projects at PT Uniair Indotama Cargo. Internal company details, such as system names, data, and customers, are intentionally left out.",
+        aiNote:
+            "Most recent projects were built with an AI coding assistant: I defined the requirements, reviewed, tested, and shipped them.",
+        labels: {
+            context: "Context",
+            role: "My role",
+            approach: "Approach",
+            result: "Outcome",
+            pipeline: "How it works",
+            features: "Key features",
+            stack: "Tech",
+            before: "Before",
+            after: "After",
         },
-        items: [
+        storyLink: "Read the full story on the blog (in Indonesian)",
+        detailLink: "See the full case study",
+        demoNote: "Real app screenshots, filled with demo data",
+        featured: {
+            badge: "Featured project · Live product",
+            title: "InRecap — AI-powered meeting minutes",
+            tagline:
+                "A meeting recording goes in; minutes you can replay point by point come out. It started as an internal tool and is now on the App Store and Google Play.",
+            context:
+                "Minutes used to be typed by hand into a Word template, then moved to a SaaS billed per recorded hour. I built the office a replacement, which then grew into a product for other companies.",
+            role: "Analyst and lead developer: requirements, web app, meeting bot, Android and iOS apps, testing, and release. One other developer joined in late October.",
+            pipeline: [
+                { title: "Record", description: "A bot joins online meetings, or staff record on their phone or upload a file of up to 500 MB." },
+                { title: "Transcribe", description: "Audio is normalized, then transcribed with each speaker separated." },
+                { title: "Correct", description: "A glossary of office terms and the speakers' names clean up the transcript." },
+                {
+                    title: "Summarize",
+                    description: "AI drafts decisions, action items (owner and deadline), and open questions; every timestamp is checked against the transcript.",
+                },
+                { title: "Share", description: "Minutes are emailed to attendees, exported to Word, Excel, or PowerPoint, and searchable across meetings." },
+            ],
+            features: [
+                "Per-meeting Q&A that must cite the source timestamps",
+                "Search across meetings that jumps straight to the moment",
+                "One database per company, so companies' data never mixes",
+                "Private meetings, an audit trail, and data retention that follow Indonesia's data protection law",
+                "Web, Android, and iOS apps, in two languages",
+            ],
+            metrics: [
+                { value: "10×", label: "cheaper per recorded hour than the service it replaced" },
+                { value: "3.5–6 min", label: "to process a 48–71 minute meeting" },
+                { value: "115", label: "automated test suites" },
+            ],
+            stack: ["Next.js 16", "React 19", "TypeScript", "SQLite + FTS5", "Playwright", "ffmpeg", "Gemini API", "Flutter"],
+            note: "Transcription and summaries use third-party AI APIs. The code is not public.",
+            detailSlug: "inrecap",
+        },
+        product: {
+            category: "Personal product · Built by two",
+            title: "Pondo — rent billing and reminders for landlords",
+            summary:
+                "A web app for owners of boarding houses, rental houses, and apartments. Bills are created every month, WhatsApp reminders are prepared, and late payers stand out right away. It is live and free to try.",
+            highlights: [
+                "Automatic bills from draft to receipt, with Paid, Waiting, and Late statuses",
+                "A flowchart and a 16-table ERD that document how it works",
+                "Two languages, Google sign-in, and a phone-friendly app",
+            ],
+            stack: ["React", "TypeScript", "Cloudflare Workers", "Neon Postgres"],
+            detailSlug: "pondo",
+        },
+        automationTitle: "Automation & RPA",
+        automation: [
+            {
+                category: "Business analysis · RPA",
+                title: "Analysis & delivery of 5+ RPA projects",
+                summary:
+                    "Mapping manual, repetitive operational processes, choosing the ones worth automating through cost-benefit analysis, and capturing them in BRDs and flowcharts for the developers.",
+                highlights: [
+                    "Process discovery and stakeholder interviews to map the as-is process",
+                    "Requirements for 5+ RPA projects handed to the development team",
+                    "10+ business processes documented as the basis for automation",
+                ],
+                metric: { value: "70%", label: "largest cut in process time" },
+                stack: ["BRD", "Flowcharts", "Cost-benefit analysis"],
+                storySlug: "rpa-menghemat-waktu",
+                comparison: {
+                    title: "Example from the blog: data reconciliation",
+                    rows: [
+                        { label: "Process time", before: "8 hours a day", after: "2–3 hours" },
+                        { label: "Error rate", before: "5–8%", after: "< 0.1%" },
+                        { label: "Done by", before: "3 people, by hand", after: "A robot, 24/7" },
+                    ],
+                },
+            },
+            {
+                category: "Team contribution · RPA platform",
+                title: "Internal RPA platform: integrations, robots, and monitoring",
+                summary:
+                    "Backend and portal work on an internal RPA platform the team has been building since 2024: a new portal layout, ERP integrations, a cashier module that replaced an older desktop bot, vessel schedule tracking, dashboards, and monitoring.",
+                highlights: [
+                    "A Module Health board, a shared event log, and heartbeats to monitor every RPA",
+                    "A new portal layout (Semesta) with search across menus and people, in five colour variants",
+                    "A robot that compares vessel schedules with the ERP and emails when something changes",
+                    "Wrote the first version of the RPA chatbot's knowledge base, covering about 30 modules",
+                ],
+                metric: { value: "~600", label: "commits across the backend and portal, August–December 2026" },
+                stack: ["Laravel", "PHP", "MySQL", "Blade · Bootstrap", "Next.js", "Playwright", "OpenAI API"],
+                detailSlug: "rpa-platform",
+            },
+            {
+                category: "RPA bots",
+                title: "System adoption tracking & automatic reminders",
+                summary:
+                    "Two bots and a pair of dashboard cards that replaced a monthly manual routine: pulling usage logs, checking each user against a 60% target, updating the dashboard and workbook, and emailing reminders.",
+                highlights: [
+                    "Covers 3 branches and runs automatically every 5 minutes",
+                    "Status computed from the database matched the manual count for 135 of 138 users",
+                    "All 279 formulas in the shared workbook stay intact when the bot updates it",
+                ],
+                metric: { value: "~25 s", label: "to pull a ~30k-row monthly usage log" },
+                stack: ["Node.js", "Puppeteer", "SQL Server", "SheetJS", "Nodemailer", "Task Scheduler"],
+                detailSlug: "adoption-bots",
+            },
+            {
+                category: "RPA bot · Tax",
+                title: "Bulk uploader for e-Bupot tax slips",
+                summary:
+                    "Uploads about 2,400 tax-slip PDFs a month to the RPA system, replacing manual uploads of 50 files per round (49 rounds a month) that had left duplicate records behind.",
+                highlights: [
+                    "Safe to re-run: duplicates are caught by name, size, and then a SHA-256 hash",
+                    "Batches with retries, quarantine for problem files, and saved progress so a run can resume",
+                    "Local test on a full month: 2,360 files in 4 minutes 37 seconds, none failed",
+                ],
+                metric: { value: "112 ms", label: "per file in a local test" },
+                stack: ["Node.js", "Fetch API", "SHA-256", "Batch script"],
+                detailSlug: "ebupot-uploader",
+            },
+            {
+                category: "Team contribution · QA & automation",
+                title: "Shipment billing check robot",
+                summary:
+                    "A team app that checks shipment charges against the official quotation, fills in missing charges with a browser robot, and generates the invoice. My contributions focused on matching accuracy and reliability.",
+                highlights: [
+                    "Fixes to the charge-matching engine, including VAT handling and USD conversion",
+                    "Bulk actions, an audit trail, accurate queue status, and re-validation",
+                    "Wrote 49 of the project's 96 automated tests",
+                ],
+                metric: { value: "49", label: "automated tests I wrote" },
+                stack: ["Laravel", "PHPUnit", "SQL Server", "Playwright"],
+                detailSlug: "billing-check",
+            },
+            {
+                category: "Documentation · Automation",
+                title: "RPA tutorial videos that record themselves",
+                summary:
+                    "One scenario file holds the script and the clicks. The tool then records the screen, creates the narration and subtitles, and assembles a video ready for the user manual.",
+                highlights: [
+                    "Cursor, button highlights, narration, and subtitles all come from the same script",
+                    "Buttons that start a robot are highlighted, never clicked, and other people’s data is blurred",
+                    "Voice and subtitles can be replaced without re-recording the screen",
+                ],
+                metric: { value: "33", label: "RPA tutorial videos recorded so far" },
+                stack: ["Node.js", "Playwright", "ffmpeg", "C#"],
+                previewMockup: "video-tutorial",
+            },
+        ],
+        qaTitle: "Quality assurance",
+        qa: [
             {
                 category: "Quality assurance",
                 title: "UniairOne HRIS QA & testing",
@@ -215,6 +355,22 @@ export const en: Dictionary = {
             "Security testing",
             "UI/UX evaluation",
         ],
+        techTitle: "Technologies used in projects",
+        tech: [
+            "TypeScript",
+            "Next.js",
+            "React",
+            "Node.js",
+            "PHP / Laravel",
+            "Python",
+            "SQL (MySQL, SQL Server, SQLite)",
+            "Playwright",
+            "Puppeteer",
+            "Flutter",
+            "Gemini & OpenAI APIs",
+            "Telegram Bot API",
+            "Git",
+        ],
     },
     education: {
         eyebrow: "Education",
@@ -290,7 +446,7 @@ export const en: Dictionary = {
         languageNote: "Articles are currently written in Indonesian.",
     },
     footer: {
-        tagline: "Business Analyst · RPA & Quality Assurance",
+        tagline: "Business Analyst · RPA & Internal Tools",
         navTitle: "Navigate",
         linksTitle: "Links",
         cv: "Download CV",
@@ -312,5 +468,36 @@ export const en: Dictionary = {
     },
     splash: {
         label: "Portfolio",
+    },
+    projectPage: {
+        back: "Back to case studies",
+        problem: "The problem",
+        role: "What I did",
+        flow: "How it works",
+        shots: "Screens",
+        decisions: "Key decisions",
+        results: "Results",
+        stack: "Tech stack",
+        more: "More case studies",
+        dummyBadge: "Dummy data",
+        swipeHint: "Swipe to see more screens",
+    },
+    cv: {
+        title: "CV",
+        description: "CV of Wendy Alfando, Junior Business Analyst at PT Uniair Indotama Cargo.",
+        summary:
+            "Junior Business Analyst with {years}+ years at PT Uniair Indotama Cargo across requirements analysis, process automation (RPA), and quality assurance. Experienced in mapping business processes, writing BRDs, testing systems, and building AI-powered tools, including InRecap, a meeting-minutes app now on the App Store and Google Play. Information Systems graduate from BINUS University, Summa Cum Laude (GPA 3.91).",
+        sections: {
+            summary: "Summary",
+            experience: "Experience",
+            projects: "Selected projects",
+            education: "Education",
+            certifications: "Certifications",
+            skills: "Skills",
+            organizations: "Organizations & leadership",
+        },
+        download: "Download PDF",
+        print: "Print",
+        viewOnline: "View CV online",
     },
 }

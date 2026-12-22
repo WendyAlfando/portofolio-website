@@ -2,19 +2,20 @@ import { CircleCheck } from "lucide-react"
 import SectionHeading from "@/components/ui/SectionHeading"
 import type { Dictionary } from "@/content/types"
 import { formatPeriod, type Locale } from "@/lib/i18n"
+import { sectionClassName, type SectionSlot } from "./slot"
 
-export default function Experience({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export default function Experience({ lang, dict, index, tinted }: { lang: Locale; dict: Dictionary } & SectionSlot) {
     const { experience } = dict
 
     return (
         <section
             id="experience"
             aria-labelledby="experience-title"
-            className="scroll-mt-20 border-y border-slate-200 bg-slate-50 py-20 md:py-28 dark:border-white/10 dark:bg-slate-900/40"
+            className={sectionClassName(tinted)}
         >
             <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                 <SectionHeading
-                    index={2}
+                    index={index}
                     eyebrow={experience.eyebrow}
                     title={experience.title}
                     titleId="experience-title"

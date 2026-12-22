@@ -3,22 +3,23 @@ import CountUp from "@/components/ui/CountUp"
 import InViewGroup from "@/components/ui/InViewGroup"
 import SectionHeading from "@/components/ui/SectionHeading"
 import type { Dictionary } from "@/content/types"
+import { sectionClassName, type SectionSlot } from "./slot"
 
 // In the same order as skills.groups: process analysis, data analysis, soft skills
 const groupIcons = [Workflow, ChartColumn, Handshake]
 
-export default function Skills({ dict }: { dict: Dictionary }) {
+export default function Skills({ dict, index, tinted }: { dict: Dictionary } & SectionSlot) {
     const { skills } = dict
 
     return (
         <section
             id="skills"
             aria-labelledby="skills-title"
-            className="scroll-mt-20 border-y border-slate-200 bg-slate-50 py-20 md:py-28 dark:border-white/10 dark:bg-slate-900/40"
+            className={sectionClassName(tinted)}
         >
             <div className="mx-auto max-w-6xl px-6">
                 <SectionHeading
-                    index={4}
+                    index={index}
                     eyebrow={skills.eyebrow}
                     title={skills.title}
                     subtitle={skills.subtitle}
@@ -72,20 +73,27 @@ export default function Skills({ dict }: { dict: Dictionary }) {
                     })}
                 </div>
 
-                <div className="reveal mt-10">
-                    <h3 className="text-sm font-semibold tracking-[0.18em] text-slate-600 uppercase dark:text-slate-400">
-                        {skills.toolsTitle}
-                    </h3>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                        {skills.tools.map((tool) => (
-                            <li
-                                key={tool}
-                                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 transition-colors hover:border-blue-500/40 hover:text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-blue-400/40 dark:hover:text-blue-300"
-                            >
-                                {tool}
-                            </li>
-                        ))}
-                    </ul>
+                <div className="mt-10 grid gap-8 lg:grid-cols-2">
+                    {[
+                        { title: skills.toolsTitle, items: skills.tools },
+                        { title: skills.techTitle, items: skills.tech },
+                    ].map((group, index) => (
+                        <div key={group.title} style={{ "--i": index } as React.CSSProperties} className="reveal">
+                            <h3 className="text-sm font-semibold tracking-[0.18em] text-slate-600 uppercase dark:text-slate-400">
+                                {group.title}
+                            </h3>
+                            <ul className="mt-4 flex flex-wrap gap-2">
+                                {group.items.map((item) => (
+                                    <li
+                                        key={item}
+                                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 transition-colors hover:border-blue-500/40 hover:text-blue-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-blue-400/40 dark:hover:text-blue-300"
+                                    >
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>

@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import About from "@/components/sections/About"
@@ -8,8 +9,10 @@ import Hero from "@/components/sections/Hero"
 import Organization from "@/components/sections/Organization"
 import Projects from "@/components/sections/Projects"
 import Skills from "@/components/sections/Skills"
+import type { SectionSlot } from "@/components/sections/slot"
 import { getDictionary } from "@/content"
 import { profile } from "@/content/profile"
+import { isSectionShown } from "@/content/sections"
 import { isLocale, localePath, type Locale } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
@@ -45,20 +48,29 @@ export default async function HomePage({ params }: Props) {
     if (!isLocale(lang)) notFound()
     const dict = getDictionary(lang)
 
+    // Numbers and tinted backgrounds follow the sections that are shown, so hiding one leaves no gap
+    const sections: [id: string, render: (slot: SectionSlot) => React.ReactNode][] = [
+        ["about", (slot) => <About dict={dict} {...slot} />],
+        ["experience", (slot) => <Experience lang={lang} dict={dict} {...slot} />],
+        ["projects", (slot) => <Projects lang={lang} dict={dict} {...slot} />],
+        ["skills", (slot) => <Skills dict={dict} {...slot} />],
+        ["education", (slot) => <Education lang={lang} dict={dict} {...slot} />],
+        ["organizations", (slot) => <Organization lang={lang} dict={dict} {...slot} />],
+        ["contact", (slot) => <Contact dict={dict} {...slot} />],
+    ]
+
     return (
         <>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(lang)).replace(/</g, "\\u003c") }}
             />
-            <Hero dict={dict} />
-            <About dict={dict} />
-            <Experience lang={lang} dict={dict} />
-            <Projects dict={dict} />
-            <Skills dict={dict} />
-            <Education lang={lang} dict={dict} />
-            <Organization lang={lang} dict={dict} />
-            <Contact dict={dict} />
+            <Hero lang={lang} dict={dict} />
+            {sections
+                .filter(([id]) => isSectionShown(id))
+                .map(([id, render], position) => (
+                    <Fragment key={id}>{render({ index: position + 1, tinted: position % 2 === 1 })}</Fragment>
+                ))}
         </>
     )
 }

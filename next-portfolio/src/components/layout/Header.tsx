@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { profile } from "@/content/profile"
+import { isSectionShown } from "@/content/sections"
 import type { Dictionary } from "@/content/types"
 import { localePath, type Locale } from "@/lib/i18n"
 import LanguageSwitch from "./LanguageSwitch"
@@ -14,14 +15,14 @@ export function navLinks(lang: Locale, dict: Dictionary) {
         { href: localePath(lang, "#skills"), label: dict.nav.skills },
         { href: localePath(lang, "/blog"), label: dict.nav.blog },
         { href: localePath(lang, "#contact"), label: dict.nav.contact },
-    ]
+    ].filter((link) => !link.href.includes("#") || isSectionShown(link.href.split("#")[1]))
 }
 
 export default function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     const links = navLinks(lang, dict)
 
     return (
-        <header className="header-elevate sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75">
+        <header className="header-elevate sticky top-0 z-50 print:hidden border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75">
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
                 <Link
                     href={localePath(lang)}

@@ -6,12 +6,12 @@ import SocialLinks from "@/components/ui/SocialLinks"
 import TypingEffect from "@/components/ui/TypingEffect"
 import { profile } from "@/content/profile"
 import type { Dictionary } from "@/content/types"
-import { yearsSince } from "@/lib/i18n"
+import { yearsSince, type Locale } from "@/lib/i18n"
 
 // Load-in order for the .enter animation
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties
 
-export default function Hero({ dict }: { dict: Dictionary }) {
+export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     const { hero } = dict
     const years = String(yearsSince(profile.careerStart))
 
@@ -75,7 +75,7 @@ export default function Hero({ dict }: { dict: Dictionary }) {
                             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                         </a>
                         <a
-                            href={profile.cv}
+                            href={profile.cvFiles[lang]}
                             download
                             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:bg-slate-100 dark:border-white/15 dark:text-white dark:hover:bg-white/5"
                         >

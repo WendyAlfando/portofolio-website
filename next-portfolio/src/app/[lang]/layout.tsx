@@ -62,7 +62,7 @@ export default async function LangLayout({
                 <ThemeProvider>
                     <a
                         href="#main"
-                        className="sr-only z-[60] rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+                        className="sr-only z-[60] print:hidden rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
                     >
                         {dict.nav.skipToContent}
                     </a>

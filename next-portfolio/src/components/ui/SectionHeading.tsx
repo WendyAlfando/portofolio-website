@@ -12,7 +12,7 @@ export default function SectionHeading({ index, eyebrow, title, titleId, subtitl
     return (
         <div className={className}>
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
-                <span aria-hidden className="font-display text-base tracking-normal text-amber-600 dark:text-amber-300">
+                <span aria-hidden data-section-number className="font-display text-base tracking-normal text-amber-600 dark:text-amber-300">
                     {String(index).padStart(2, "0")}
                 </span>
                 <span aria-hidden className="draw-x h-px w-8 bg-current opacity-40" />

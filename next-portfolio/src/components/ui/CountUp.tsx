@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react"
 
-const NUMBER = /^(\D*)(\d+(?:[.,]\d+)?)(.*)$/
+// One number with an optional prefix/suffix ("70%", "±25 dtk"); ranges like "3,5–6 mnt" are left as they are
+const NUMBER = /^(\D*)(\d+(?:[.,]\d+)?)(\D*)$/
 
 /**
  * Counts the number inside `value` (for example "70%", "5+" or "3,91") up from zero when it scrolls into view.

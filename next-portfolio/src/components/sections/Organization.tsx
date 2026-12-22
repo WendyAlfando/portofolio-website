@@ -2,8 +2,9 @@ import { Flag, Users } from "lucide-react"
 import SectionHeading from "@/components/ui/SectionHeading"
 import type { Dictionary } from "@/content/types"
 import { formatPeriod, type Locale } from "@/lib/i18n"
+import { sectionClassName, type SectionSlot } from "./slot"
 
-export default function Organization({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+export default function Organization({ lang, dict, index, tinted }: { lang: Locale; dict: Dictionary } & SectionSlot) {
     const { organization } = dict
     const period = (start: string, end: string) => formatPeriod(start, end, lang, "")
 
@@ -11,11 +12,11 @@ export default function Organization({ lang, dict }: { lang: Locale; dict: Dicti
         <section
             id="organizations"
             aria-labelledby="organizations-title"
-            className="scroll-mt-20 border-y border-slate-200 bg-slate-50 py-20 md:py-28 dark:border-white/10 dark:bg-slate-900/40"
+            className={sectionClassName(tinted)}
         >
             <div className="mx-auto max-w-6xl px-6">
                 <SectionHeading
-                    index={6}
+                    index={index}
                     eyebrow={organization.eyebrow}
                     title={organization.title}
                     subtitle={organization.subtitle}

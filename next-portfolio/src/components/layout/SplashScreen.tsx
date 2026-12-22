@@ -1,14 +1,14 @@
 // Opening "WA." screen, driven entirely by CSS (see .splash in globals.css) so it can never get stuck
-// if JavaScript fails. The inline script runs before the first paint and hides it after the first
-// page view of a browser session; it is never shown when reduced motion is preferred.
-const oncePerSession =
-    'try{if(sessionStorage.getItem("wa-splash")){document.documentElement.dataset.splash="seen"}else{sessionStorage.setItem("wa-splash","1")}}catch(e){}'
+// if JavaScript fails. The inline script runs before the first paint: it hides the splash after the first
+// page view of a browser session, and any click, tap, key or scroll skips it. It is never shown when
+// reduced motion is preferred.
+const script = `try{var r=document.documentElement;if(sessionStorage.getItem("wa-splash")){r.dataset.splash="seen"}else{sessionStorage.setItem("wa-splash","1");var k=["pointerdown","keydown","wheel","touchstart"],s=function(){r.dataset.splash="seen";k.forEach(function(e){removeEventListener(e,s,true)})};k.forEach(function(e){addEventListener(e,s,{capture:true,passive:true})});setTimeout(s,3000)}}catch(e){}`
 
 export default function SplashScreen({ label }: { label: string }) {
     return (
         <>
-            <script dangerouslySetInnerHTML={{ __html: oncePerSession }} />
-            <div aria-hidden className="splash pointer-events-none fixed inset-0 z-[100] place-items-center bg-slate-950">
+            <script dangerouslySetInnerHTML={{ __html: script }} />
+            <div aria-hidden className="splash fixed inset-0 print:hidden z-[100] place-items-center bg-slate-950">
                 <div className="absolute inset-0 bg-linear-to-br from-slate-950 via-blue-950/30 to-slate-950" />
                 <div className="splash-glow absolute size-72 rounded-full bg-[radial-gradient(closest-side,rgb(250_204_21/0.18),transparent)]" />
                 <div className="relative flex flex-col items-center gap-7">

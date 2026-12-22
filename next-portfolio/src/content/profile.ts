@@ -22,7 +22,8 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/wendyalfando",
     github: "https://github.com/WendyAlfando",
     sourceCode: "https://github.com/WendyAlfando/portofolio-website",
-    cv: "/CV_Wendy_Alfando.pdf",
+    /** Generated from the /[lang]/cv pages by `npm run cv:export` */
+    cvFiles: { id: "/cv/Wendy-Alfando-CV-ID.pdf", en: "/cv/Wendy-Alfando-CV-EN.pdf" },
     photo: "/images/profile.webp",
     contactEndpoint: "https://formspree.io/f/mqazqozk",
 }

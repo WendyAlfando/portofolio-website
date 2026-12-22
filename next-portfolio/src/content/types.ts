@@ -16,15 +16,106 @@ export interface ExperienceItem {
     tags: string[]
 }
 
-export interface FeaturedCaseStudy {
+export interface ProcessStep {
     title: string
+    description: string
+}
+
+export interface FeaturedProject {
+    badge: string
+    title: string
+    tagline: string
     context: string
     role: string
-    approach: string[]
-    result: string
+    pipeline: ProcessStep[]
+    features: string[]
     metrics: Metric[]
+    stack: string[]
+    /** Small print, e.g. where data lives or why the code is not public */
+    note?: string
+    /** Slug of the project's own page (src/content/projects) */
+    detailSlug: string
+}
+
+export interface ProjectCard {
+    category: string
+    title: string
+    summary: string
+    highlights: string[]
+    metric?: Metric
+    stack?: string[]
     /** Slug of a blog post that tells the longer story */
     storySlug?: string
+    /** Slug of the project's own page (src/content/projects) */
+    detailSlug?: string
+    /** Thumbnail for a card without its own project page */
+    previewMockup?: MockupId
+    /** A before/after panel for cards without screenshots */
+    comparison?: { title: string; rows: { label: string; before: string; after: string }[] }
+}
+
+/** Screens rebuilt in code with dummy data, see src/components/mockups */
+export type MockupId =
+    | "billing-dashboard"
+    | "billing-detail"
+    | "billing-fill"
+    | "rpa-launcher"
+    | "video-tutorial"
+    | "health-board"
+    | "tutup-bon"
+    | "oe-tv"
+    | "semesta-layout"
+    | "vessel-changes"
+    | "adoption-card"
+    | "adoption-workbook"
+    | "reminder-console"
+    | "reminder-email"
+    | "ebupot-run"
+    | "pondo-flow"
+    | "pondo-erd"
+
+/** A picture on a project page */
+export type ProjectShot =
+    /** A real phone screenshot of the app filled with its demo data */
+    | { kind: "phone"; src: string; alt: string; caption: string }
+    /** A real 1440×900 page of a live product, shown in a browser frame */
+    | { kind: "page"; src: string; address: string; alt: string; caption: string }
+    /** A close-up of the real app, filled with its demo data */
+    | { kind: "crop"; src: string; width: number; height: number; alt: string; caption: string }
+    /** A screen rebuilt in code from the real layout, filled with dummy data */
+    | { kind: "mockup"; mockup: MockupId; diagram?: boolean; alt: string; caption: string }
+
+/** Somewhere the reader can try the project: its live site or an app store listing */
+export interface ProjectLink {
+    kind: "site" | "app-store" | "google-play"
+    label: string
+    href: string
+}
+
+export interface ProjectDetail {
+    slug: string
+    category: string
+    title: string
+    /** Shown under the title, and used as the page description for search engines */
+    summary: string
+    links?: ProjectLink[]
+    /** Short labelled facts beside the summary: role, period, team, users */
+    facts: Metric[]
+    metrics: Metric[]
+    /** Why the project exists, one paragraph per entry */
+    problem: string[]
+    /** What I did */
+    role: string[]
+    flow: ProcessStep[]
+    /** How the pictures were made, shown above them */
+    shotsNote: string
+    shots: ProjectShot[]
+    /** Design decisions and the reasoning behind them */
+    decisions: ProcessStep[]
+    results: string[]
+    stack: string[]
+    /** Small print: where data lives, who owns the code, what is left out */
+    note?: string
 }
 
 export interface CaseStudy {
@@ -114,11 +205,30 @@ export interface Dictionary {
         eyebrow: string
         title: string
         subtitle: string
-        featuredLabel: string
-        labels: { context: string; role: string; approach: string; result: string }
+        /** How the code was built (AI-assisted), shown under the subtitle */
+        aiNote: string
+        labels: {
+            context: string
+            role: string
+            approach: string
+            result: string
+            pipeline: string
+            features: string
+            stack: string
+            before: string
+            after: string
+        }
         storyLink: string
-        featured: FeaturedCaseStudy
-        items: CaseStudy[]
+        detailLink: string
+        /** Under the phone screenshots on the home page */
+        demoNote: string
+        featured: FeaturedProject
+        /** Personal products, shown under the featured project */
+        product: ProjectCard
+        automationTitle: string
+        automation: ProjectCard[]
+        qaTitle: string
+        qa: CaseStudy[]
     }
     skills: {
         eyebrow: string
@@ -128,6 +238,8 @@ export interface Dictionary {
         groups: { title: string; skills: { name: string; level: number }[] }[]
         toolsTitle: string
         tools: string[]
+        techTitle: string
+        tech: string[]
     }
     education: {
         eyebrow: string
@@ -194,5 +306,38 @@ export interface Dictionary {
     }
     splash: {
         label: string
+    }
+    /** Labels for the project pages (/[lang]/projects/[slug]) */
+    projectPage: {
+        back: string
+        problem: string
+        role: string
+        flow: string
+        shots: string
+        decisions: string
+        results: string
+        stack: string
+        more: string
+        /** Badge on every picture made with demo or dummy data */
+        dummyBadge: string
+        /** Hint under a scrollable row of phone screenshots */
+        swipeHint: string
+    }
+    cv: {
+        title: string
+        description: string
+        summary: string
+        sections: {
+            summary: string
+            experience: string
+            projects: string
+            education: string
+            certifications: string
+            skills: string
+            organizations: string
+        }
+        download: string
+        print: string
+        viewOnline: string
     }
 }

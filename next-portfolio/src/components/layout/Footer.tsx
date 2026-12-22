@@ -3,7 +3,7 @@ import { ArrowUp } from "lucide-react"
 import SocialLinks from "@/components/ui/SocialLinks"
 import { profile } from "@/content/profile"
 import type { Dictionary } from "@/content/types"
-import type { Locale } from "@/lib/i18n"
+import { localePath, type Locale } from "@/lib/i18n"
 import { navLinks } from "./Header"
 
 const linkClass = "text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
@@ -11,7 +11,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" }
 
 export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     return (
-        <footer className="border-t border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-950">
+        <footer className="border-t print:hidden border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-950">
             <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
                 <div>
                     <p className="font-display text-2xl font-bold text-slate-900 dark:text-white">{profile.name}</p>
@@ -38,9 +38,14 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
                     <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{dict.footer.linksTitle}</h2>
                     <ul className="mt-4 space-y-3 text-sm">
                         <li>
-                            <a href={profile.cv} download className={linkClass}>
+                            <a href={profile.cvFiles[lang]} download className={linkClass}>
                                 {dict.footer.cv}
                             </a>
+                        </li>
+                        <li>
+                            <Link href={localePath(lang, "/cv")} className={linkClass}>
+                                {dict.cv.viewOnline}
+                            </Link>
                         </li>
                         <li>
                             <a href={profile.linkedin} {...external} className={linkClass}>
