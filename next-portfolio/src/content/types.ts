@@ -66,6 +66,10 @@ export type MockupId =
     | "oe-tv"
     | "semesta-layout"
     | "vessel-changes"
+    | "lot-reader"
+    | "lot-detail"
+    | "ar-overview"
+    | "ar-over-limit"
     | "adoption-card"
     | "adoption-workbook"
     | "reminder-console"
@@ -92,6 +96,20 @@ export interface ProjectLink {
     href: string
 }
 
+/** A robot or page inside a larger platform */
+export interface PlatformModule {
+    name: string
+    description: string
+    /** Slug of the module's own project page */
+    detailSlug?: string
+}
+
+/** One department's modules: listed by name on the home page, explained on the platform's project page */
+export interface ModuleGroup {
+    title: string
+    items: PlatformModule[]
+}
+
 export interface ProjectDetail {
     slug: string
     category: string
@@ -106,6 +124,8 @@ export interface ProjectDetail {
     problem: string[]
     /** What I did */
     role: string[]
+    /** Selected modules, for a project that is a platform of many */
+    modules?: ModuleGroup[]
     flow: ProcessStep[]
     /** How the pictures were made, shown above them */
     shotsNote: string
@@ -227,6 +247,9 @@ export interface Dictionary {
         product: ProjectCard
         automationTitle: string
         automation: ProjectCard[]
+        /** Panel under the automation cards that names the platform's selected modules */
+        modulesTitle: string
+        modulesLink: string
         qaTitle: string
         qa: CaseStudy[]
     }
@@ -312,6 +335,7 @@ export interface Dictionary {
         back: string
         problem: string
         role: string
+        modules: string
         flow: string
         shots: string
         decisions: string

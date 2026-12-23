@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const port = Number(process.env.PORT ?? 3100)
+// Not a common dev port: with reuseExistingServer the tests would run against whatever app already uses it
+const port = Number(process.env.PORT ?? 3190)
 const baseURL = process.env.BASE_URL ?? `http://localhost:${port}`
 // Uses the Edge (or Chrome) already installed on this machine, so no Playwright browser download is needed.
 // Set PW_CHANNEL=chrome to use Chrome instead.
@@ -10,8 +11,8 @@ export default defineConfig({
     testDir: "./tests",
     outputDir: process.env.PW_OUTPUT_DIR ?? "test-results",
     fullyParallel: true,
-    // Each worker is a full browser with live animations; more than a few at once starves a busy laptop
-    workers: Number(process.env.PW_WORKERS ?? 4),
+    // Each worker is a full browser with live animations: beyond three, a 12-thread laptop gets slower and tests time out
+    workers: Number(process.env.PW_WORKERS ?? 3),
     reporter: "list",
     use: {
         baseURL,

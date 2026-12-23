@@ -213,6 +213,34 @@ export const en: Dictionary = {
                 detailSlug: "rpa-platform",
             },
             {
+                category: "Team contribution · Document AI",
+                title: "Bill of lading reader for lot creation",
+                summary:
+                    "A team module that turns bills of lading into lots in the ERP. I rebuilt the part that reads the documents, from native PDFs to scans, and a person checks the result before the robot starts.",
+                highlights: [
+                    "A rule per carrier finds the B/L number, AI fills in the other fields",
+                    "Numbers on scans are checked against the expected format, then read once more",
+                    "Files that aren't bills of lading are refused with a reason instead of becoming empty rows",
+                ],
+                metric: { value: "92–100%", label: "accuracy per field on 50 test documents" },
+                stack: ["Laravel", "PHP", "OpenAI API", "Poppler", "MySQL"],
+                detailSlug: "lot-documents",
+            },
+            {
+                category: "Finance dashboard · ERP",
+                title: "AR aging dashboard",
+                summary:
+                    "A receivables dashboard for the collection and accounting teams: invoice age, customers over their credit limit, and the ratio of AR to revenue, from ERP data refreshed every 15 minutes.",
+                highlights: [
+                    "The page reads a snapshot, so nobody waits for a 40-second ERP query",
+                    "A failed snapshot never overwrites the last good data",
+                    "A three-sheet Excel export finishes in under a second",
+                ],
+                metric: { value: "14", label: "month-ends equal to Accounting's own file, to the rupiah" },
+                stack: ["Laravel", "PHP", "MySQL", "Next.js", "SQL Server", "JavaScript"],
+                detailSlug: "ar-aging",
+            },
+            {
                 category: "RPA bots",
                 title: "System adoption tracking & automatic reminders",
                 summary:
@@ -269,6 +297,8 @@ export const en: Dictionary = {
                 previewMockup: "video-tutorial",
             },
         ],
+        modulesTitle: "Selected RPA modules",
+        modulesLink: "See what each module does",
         qaTitle: "Quality assurance",
         qa: [
             {
@@ -295,13 +325,6 @@ export const en: Dictionary = {
                 approach: "Website testing, input validation, menu functionality checks, and security testing.",
                 result: "A 95% bug resolution rate and strengthened security features.",
                 metric: { value: "95%", label: "bugs resolved" },
-            },
-            {
-                category: "Quality assurance",
-                title: "CRM testing & improvement",
-                summary: "Testing and improving the CRM with a focus on customer data management and the interface.",
-                approach: "UI testing, functionality checks, and data integrity testing.",
-                result: "A cleaner interface, better data management, and a more efficient system.",
             },
         ],
     },
@@ -473,6 +496,7 @@ export const en: Dictionary = {
         back: "Back to case studies",
         problem: "The problem",
         role: "What I did",
+        modules: "Selected modules",
         flow: "How it works",
         shots: "Screens",
         decisions: "Key decisions",

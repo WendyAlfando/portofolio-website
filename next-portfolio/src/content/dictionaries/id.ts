@@ -213,6 +213,34 @@ export const id: Dictionary = {
                 detailSlug: "rpa-platform",
             },
             {
+                category: "Kontribusi tim · AI dokumen",
+                title: "Pembaca bill of lading untuk pembuatan lot",
+                summary:
+                    "Modul tim yang mengubah bill of lading jadi lot di ERP. Saya membangun ulang bagian yang membaca dokumennya, dari PDF biasa sampai hasil scan, dan hasilnya diperiksa orang sebelum robot bekerja.",
+                highlights: [
+                    "Nomor B/L dicari dengan aturan per pelayaran, AI mengisi kolom lainnya",
+                    "Nomor dari hasil scan dicek formatnya, lalu dibaca sekali lagi",
+                    "Berkas yang bukan B/L ditolak dengan alasannya, bukan jadi baris kosong",
+                ],
+                metric: { value: "92–100%", label: "akurasi per kolom pada 50 dokumen uji" },
+                stack: ["Laravel", "PHP", "OpenAI API", "Poppler", "MySQL"],
+                detailSlug: "lot-documents",
+            },
+            {
+                category: "Dashboard keuangan · ERP",
+                title: "Monitoring AR aging",
+                summary:
+                    "Dashboard piutang untuk tim Collection dan Accounting: umur invoice, customer yang melewati credit limit, dan rasio AR terhadap revenue, dari data ERP yang diperbarui tiap 15 menit.",
+                highlights: [
+                    "Halaman membaca snapshot, jadi tidak ada yang menunggu query ERP ±40 detik",
+                    "Snapshot yang gagal tidak menimpa data terakhir yang benar",
+                    "Ekspor Excel tiga sheet selesai kurang dari satu detik",
+                ],
+                metric: { value: "14", label: "akhir bulan cocok sampai ke rupiah dengan berkas Accounting" },
+                stack: ["Laravel", "PHP", "MySQL", "Next.js", "SQL Server", "JavaScript"],
+                detailSlug: "ar-aging",
+            },
+            {
                 category: "Bot RPA",
                 title: "Bot pemantau adopsi sistem & reminder otomatis",
                 summary:
@@ -269,6 +297,8 @@ export const id: Dictionary = {
                 previewMockup: "video-tutorial",
             },
         ],
+        modulesTitle: "Modul RPA pilihan",
+        modulesLink: "Lihat penjelasan tiap modul",
         qaTitle: "Quality assurance",
         qa: [
             {
@@ -295,13 +325,6 @@ export const id: Dictionary = {
                 approach: "Pengujian website, validasi input, verifikasi fungsi menu, dan security testing.",
                 result: "Tingkat penyelesaian bug 95% dan fitur keamanan yang diperkuat.",
                 metric: { value: "95%", label: "bug terselesaikan" },
-            },
-            {
-                category: "Quality assurance",
-                title: "Testing & peningkatan sistem CRM",
-                summary: "Pengujian dan perbaikan CRM dengan fokus pada pengelolaan data pelanggan dan antarmuka.",
-                approach: "UI testing, verifikasi fungsi, dan pengujian integritas data.",
-                result: "Antarmuka lebih rapi, pengelolaan data lebih baik, dan sistem lebih efisien.",
             },
         ],
     },
@@ -472,6 +495,7 @@ export const id: Dictionary = {
         back: "Kembali ke studi kasus",
         problem: "Masalahnya",
         role: "Yang saya kerjakan",
+        modules: "Modul pilihan",
         flow: "Cara kerjanya",
         shots: "Tampilan",
         decisions: "Keputusan penting",
