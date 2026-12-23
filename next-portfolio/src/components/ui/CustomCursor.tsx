@@ -1,72 +1,71 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { motion, useSpring } from "framer-motion"
+import { useEffect, useRef } from "react"
 
+const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, summary"
+
+/**
+ * A small dot that trails the mouse and grows over links and buttons. The normal cursor stays visible.
+ * Only for a mouse on desktop, and off with reduced motion.
+ */
 export default function CustomCursor() {
-    const [isTouchDevice, setIsTouchDevice] = useState(true) // assume touch until proven otherwise
-    const [isHovering, setIsHovering] = useState(false)
-    const [isHidden, setIsHidden] = useState(true)
-
-    const cursorX = useSpring(0, { stiffness: 500, damping: 28 })
-    const cursorY = useSpring(0, { stiffness: 500, damping: 28 })
+    const dotRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        // Check if it's a touch device
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            setIsTouchDevice(false)
+        const dot = dotRef.current
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        const animate = window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+        if (!dot || !finePointer || !animate) return
+
+        let x = 0
+        let y = 0
+        let scale = 1
+        let targetX = 0
+        let targetY = 0
+        let targetScale = 1
+        let frame = 0
+
+        // Eases toward the pointer and stops scheduling frames once it has caught up
+        const render = () => {
+            x += (targetX - x) * 0.25
+            y += (targetY - y) * 0.25
+            scale += (targetScale - scale) * 0.2
+            dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`
+            const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1 && Math.abs(targetScale - scale) < 0.01
+            frame = settled ? 0 : requestAnimationFrame(render)
         }
 
-        const moveCursor = (e: MouseEvent) => {
-            cursorX.set(e.clientX)
-            cursorY.set(e.clientY)
-            if (isHidden) setIsHidden(false)
+        const handlePointerMove = (event: PointerEvent) => {
+            if (event.pointerType !== "mouse") return
+            targetX = event.clientX
+            targetY = event.clientY
+            if (!dot.dataset.visible) {
+                x = targetX
+                y = targetY
+                dot.dataset.visible = "true"
+            }
+            const target = event.target instanceof Element ? event.target : null
+            targetScale = target?.closest(INTERACTIVE) ? 2.5 : 1
+            if (!frame) frame = requestAnimationFrame(render)
+        }
+        const handlePointerLeave = () => {
+            delete dot.dataset.visible
         }
 
-        const handleMouseOver = (e: MouseEvent) => {
-            const target = e.target as HTMLElement
-            const isClickable =
-                target.tagName.toLowerCase() === 'a' ||
-                target.tagName.toLowerCase() === 'button' ||
-                target.closest('a') !== null ||
-                target.closest('button') !== null
-
-            setIsHovering(isClickable)
-        }
-
-        const handleMouseLeave = () => {
-            setIsHidden(true)
-        }
-
-        window.addEventListener("mousemove", moveCursor)
-        window.addEventListener("mouseover", handleMouseOver)
-        document.addEventListener("mouseleave", handleMouseLeave)
-
+        window.addEventListener("pointermove", handlePointerMove, { passive: true })
+        document.documentElement.addEventListener("pointerleave", handlePointerLeave)
         return () => {
-            window.removeEventListener("mousemove", moveCursor)
-            window.removeEventListener("mouseover", handleMouseOver)
-            document.removeEventListener("mouseleave", handleMouseLeave)
+            cancelAnimationFrame(frame)
+            window.removeEventListener("pointermove", handlePointerMove)
+            document.documentElement.removeEventListener("pointerleave", handlePointerLeave)
         }
-    }, [cursorX, cursorY, isHidden])
-
-    if (isTouchDevice) return null
+    }, [])
 
     return (
-        <>
-            <motion.div
-                className="fixed top-0 left-0 w-4 h-4 rounded-full bg-blue-500 pointer-events-none z-[9999] mix-blend-difference"
-                style={{
-                    x: cursorX,
-                    y: cursorY,
-                    translateX: "-50%",
-                    translateY: "-50%",
-                }}
-                animate={{
-                    scale: isHovering ? 2.5 : 1,
-                    opacity: isHidden ? 0 : 1,
-                }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-            />
-        </>
+        <div
+            ref={dotRef}
+            aria-hidden
+            className="pointer-events-none fixed top-0 left-0 z-[90] print:hidden size-4 rounded-full bg-blue-500 opacity-0 mix-blend-difference transition-opacity duration-200 data-[visible=true]:opacity-100"
+        />
     )
 }

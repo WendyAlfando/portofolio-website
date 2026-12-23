@@ -1,190 +1,150 @@
-"use client";
+"use client"
 
-import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
+import { useEffect, useRef } from "react"
+import { useTheme } from "next-themes"
 
-export default function ParticleBackground() {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const { theme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+interface Particle {
+    x: number
+    y: number
+    vx: number
+    vy: number
+    radius: number
+}
+
+const LINK_DISTANCE = 130
+const POINTER_RADIUS = 110
+
+/**
+ * Drifting dots linked by faint lines that move away from the mouse. Kept cheap: at most 80 particles,
+ * paused while off screen, sharp on high-density displays, and drawn once without motion for reduced motion.
+ */
+export default function ParticleBackground({ className = "" }: { className?: string }) {
+    const canvasRef = useRef<HTMLCanvasElement>(null)
+    const colorRef = useRef("255, 255, 255")
+    const redrawRef = useRef<() => void>(() => {})
+    const { resolvedTheme } = useTheme()
+
+    // A theme change only swaps the colour, so the particles keep their positions
+    useEffect(() => {
+        colorRef.current = resolvedTheme === "light" ? "15, 23, 42" : "255, 255, 255"
+        redrawRef.current()
+    }, [resolvedTheme])
 
     useEffect(() => {
-        setMounted(true);
-    }, []);
+        const canvas = canvasRef.current
+        const context = canvas?.getContext("2d")
+        if (!canvas || !context) return
 
-    useEffect(() => {
-        if (!mounted) return;
+        const animate = window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+        const pointer = { x: -1000, y: -1000 }
+        let width = 0
+        let height = 0
+        let particles: Particle[] = []
+        let frame = 0
+        let visible = true
 
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        let particlesArray: Particle[] = [];
-        let animationFrameId: number;
-
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-
-        const mouse = {
-            x: null as number | null,
-            y: null as number | null,
-            radius: 100,
-        };
-
-        const handleMouseMove = (event: MouseEvent) => {
-            mouse.x = event.x;
-            mouse.y = event.y;
-        };
-
-        const handleMouseOut = () => {
-            mouse.x = null;
-            mouse.y = null;
-        }
-
-        window.addEventListener("mousemove", handleMouseMove);
-        window.addEventListener("mouseout", handleMouseOut);
-
-        class Particle {
-            x: number;
-            y: number;
-            directionX: number;
-            directionY: number;
-            size: number;
-            color: string;
-
-            constructor(x: number, y: number, directionX: number, directionY: number, size: number, color: string) {
-                this.x = x;
-                this.y = y;
-                this.directionX = directionX;
-                this.directionY = directionY;
-                this.size = size;
-                this.color = color;
+        const draw = () => {
+            const color = colorRef.current
+            context.clearRect(0, 0, width, height)
+            context.lineWidth = 1
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x
+                    const dy = particles[a].y - particles[b].y
+                    const distance = Math.hypot(dx, dy)
+                    if (distance >= LINK_DISTANCE) continue
+                    context.strokeStyle = `rgba(${color}, ${0.16 * (1 - distance / LINK_DISTANCE)})`
+                    context.beginPath()
+                    context.moveTo(particles[a].x, particles[a].y)
+                    context.lineTo(particles[b].x, particles[b].y)
+                    context.stroke()
+                }
             }
-
-            draw() {
-                if (!ctx) return;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-
-            update() {
-                if (!canvas) return;
-                if (this.x > canvas.width || this.x < 0) {
-                    this.directionX = -this.directionX;
-                }
-                if (this.y > canvas.height || this.y < 0) {
-                    this.directionY = -this.directionY;
-                }
-
-                // Collision detection with mouse
-                let dx = (mouse.x || -1000) - this.x;
-                let dy = (mouse.y || -1000) - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < mouse.radius + this.size) {
-                    if (mouse.x !== null && this.x < mouse.x && this.x > this.size * 10) {
-                        this.x -= 2;
-                    }
-                    if (mouse.x !== null && this.x > mouse.x && this.x < canvas.width - this.size * 10) {
-                        this.x += 2;
-                    }
-                    if (mouse.y !== null && this.y < mouse.y && this.y > this.size * 10) {
-                        this.y -= 2;
-                    }
-                    if (mouse.y !== null && this.y > mouse.y && this.y < canvas.height - this.size * 10) {
-                        this.y += 2;
-                    }
-                }
-
-                this.x += this.directionX;
-                this.y += this.directionY;
-                this.draw();
+            context.fillStyle = `rgba(${color}, 0.5)`
+            for (const particle of particles) {
+                context.beginPath()
+                context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2)
+                context.fill()
             }
         }
+        redrawRef.current = draw
 
-        const init = () => {
-            particlesArray = [];
-            let numberOfParticles = (canvas.height * canvas.width) / 9000;
-
-            const isDark = theme === "dark" || theme === "system";
-            const particleColor = isDark ? "rgba(255, 255, 255, 0.5)" : "rgba(15, 23, 42, 0.3)";
-
-            for (let i = 0; i < numberOfParticles; i++) {
-                let size = (Math.random() * 2) + 1;
-                let x = (Math.random() * ((canvas.width - size * 2) - (size * 2)) + size * 2);
-                let y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size * 2);
-                let directionX = (Math.random() * 1) - 0.5;
-                let directionY = (Math.random() * 1) - 0.5;
-
-                particlesArray.push(new Particle(x, y, directionX, directionY, size, particleColor));
-            }
-        };
-
-        const animate = () => {
-            if (!ctx || !canvas) return;
-            animationFrameId = requestAnimationFrame(animate);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            for (let i = 0; i < particlesArray.length; i++) {
-                particlesArray[i].update();
-            }
-            connect();
-        };
-
-        const connect = () => {
-            if (!ctx) return;
-            let opacityValue = 1;
-
-            const isDark = theme === "dark" || theme === "system";
-            const r = isDark ? 255 : 15;
-            const g = isDark ? 255 : 23;
-            const b = isDark ? 255 : 42;
-
-            for (let a = 0; a < particlesArray.length; a++) {
-                for (let b_idx = a; b_idx < particlesArray.length; b_idx++) {
-                    let distance =
-                        ((particlesArray[a].x - particlesArray[b_idx].x) * (particlesArray[a].x - particlesArray[b_idx].x))
-                        + ((particlesArray[a].y - particlesArray[b_idx].y) * (particlesArray[a].y - particlesArray[b_idx].y));
-
-                    if (distance < (canvas!.width / 7) * (canvas!.height / 7)) {
-                        opacityValue = 1 - (distance / 10000);
-                        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${opacityValue * 0.15})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                        ctx.lineTo(particlesArray[b_idx].x, particlesArray[b_idx].y);
-                        ctx.stroke();
-                    }
+        const step = () => {
+            for (const particle of particles) {
+                const dx = particle.x - pointer.x
+                const dy = particle.y - pointer.y
+                const distance = Math.hypot(dx, dy)
+                if (distance < POINTER_RADIUS && distance > 0) {
+                    const push = (1 - distance / POINTER_RADIUS) * 2
+                    particle.x += (dx / distance) * push
+                    particle.y += (dy / distance) * push
                 }
+                particle.x += particle.vx
+                particle.y += particle.vy
+                if (particle.x < 0 || particle.x > width) particle.vx *= -1
+                if (particle.y < 0 || particle.y > height) particle.vy *= -1
             }
-        };
+            draw()
+            frame = requestAnimationFrame(step)
+        }
 
-        init();
-        animate();
+        const start = () => {
+            if (animate && visible && !frame) frame = requestAnimationFrame(step)
+        }
+        const stop = () => {
+            cancelAnimationFrame(frame)
+            frame = 0
+        }
+
+        const resize = () => {
+            const rect = canvas.getBoundingClientRect()
+            const ratio = Math.min(window.devicePixelRatio || 1, 2)
+            width = rect.width
+            height = rect.height
+            canvas.width = Math.round(width * ratio)
+            canvas.height = Math.round(height * ratio)
+            context.setTransform(ratio, 0, 0, ratio, 0, 0)
+            const count = Math.min(80, Math.round((width * height) / 14000))
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 1.5 + 0.8,
+            }))
+            draw()
+        }
+
+        const handlePointerMove = (event: PointerEvent) => {
+            const rect = canvas.getBoundingClientRect()
+            pointer.x = event.clientX - rect.left
+            pointer.y = event.clientY - rect.top
+        }
+        const handlePointerLeave = () => {
+            pointer.x = -1000
+            pointer.y = -1000
+        }
+
+        const resizeObserver = new ResizeObserver(resize)
+        resizeObserver.observe(canvas)
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting
+            if (visible) start()
+            else stop()
+        })
+        visibilityObserver.observe(canvas)
+        window.addEventListener("pointermove", handlePointerMove, { passive: true })
+        document.documentElement.addEventListener("pointerleave", handlePointerLeave)
 
         return () => {
-            window.removeEventListener("resize", resizeCanvas);
-            window.removeEventListener("mousemove", handleMouseMove);
-            window.removeEventListener("mouseout", handleMouseOut);
-            cancelAnimationFrame(animationFrameId);
-        };
-    }, [mounted, theme]);
+            stop()
+            resizeObserver.disconnect()
+            visibilityObserver.disconnect()
+            window.removeEventListener("pointermove", handlePointerMove)
+            document.documentElement.removeEventListener("pointerleave", handlePointerLeave)
+            redrawRef.current = () => {}
+        }
+    }, [])
 
-    if (!mounted) return null;
-
-    return (
-        <canvas
-            ref={canvasRef}
-            className="absolute top-0 left-0 w-full h-full -z-10 pointer-events-none"
-        />
-    );
+    return <canvas ref={canvasRef} aria-hidden className={`pointer-events-none ${className}`} />
 }
