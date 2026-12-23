@@ -1,4 +1,5 @@
 import type { ProjectEntry } from "."
+import { rpaModules } from "./rpa-modules"
 
 export const rpaPlatform: ProjectEntry = {
     slug: "rpa-platform",
@@ -26,10 +27,11 @@ export const rpaPlatform: ProjectEntry = {
             "Monitoring: API kesegaran data per modul, event log bersama untuk semua RPA, heartbeat, dan papan Kesehatan Modul di portal.",
             "Halaman depan RPA dan tata letak baru portal (Semesta): laci aplikasi, sidebar per modul, pencarian menu dan orang, lima varian warna, serta tampilan khusus HP dan tablet.",
             "Modul kasir: Tutup Bon dengan unggah mutasi per batch dan pratinjau persetujuan, plus voucher perusahaan kedua dari satu Excel dan ZIP bukti transfer.",
-            "Dashboard Ocean Export dengan mode TV dan pelacak jadwal kapal, serta dashboard AR aging untuk manajemen: umur invoice, limit kredit, dan ekspor Excel.",
-            "Backend: integrasi biaya ke ERP, modul voucher kasir yang menggantikan bot desktop lama, ekstraksi dokumen dengan AI yang menggantikan workflow n8n, dan robot browser dengan Playwright.",
+            "Dashboard Ocean Export dengan mode TV dan pelacak jadwal kapal, serta dashboard AR aging untuk tim Collection dan Accounting: umur invoice, credit limit, dan ekspor Excel.",
+            "Backend: integrasi biaya ke ERP, modul voucher kasir yang menggantikan bot desktop lama, pembacaan dokumen dengan AI yang mengambil alih tugas workflow n8n, dan robot browser dengan Playwright.",
             "Memindahkan halaman-halaman RPA lama ke portal, dan menulis versi pertama knowledge base chatbot RPA (±60 file untuk ±30 modul).",
         ],
+        modules: rpaModules.id,
         flow: [
             { title: "Robot bekerja", description: "Robot berjalan lewat antrean dan jadwal, lalu menulis hasilnya ke tabel data masing-masing." },
             { title: "Catat ke event log", description: "Setiap langkah robot dicatat di satu event log bersama, berdampingan dengan log lama." },
@@ -107,7 +109,7 @@ export const rpaPlatform: ProjectEntry = {
         ],
         results: [
             "Robot yang berhenti terlihat di satu papan, lengkap dengan berapa lama diamnya dibanding ambang.",
-            "Satu bot desktop lama dan satu workflow n8n digantikan modul di dalam platform.",
+            "Satu bot desktop lama digantikan modul di dalam platform, dan pembacaan dokumen tidak lagi bergantung pada n8n; untuk B/L, workflow lamanya tinggal jadi cadangan.",
             "Perubahan jadwal kapal sampai ke tim lewat dashboard dan email, tanpa mengecek situs pelayaran satu per satu.",
             "Halaman-halaman RPA lama kini ada di portal internal yang sama, dengan mode gelap dan tata letak yang juga nyaman di HP.",
             "Knowledge base yang saya tulis jadi rujukan utama chatbot RPA untuk arti bisnis setiap modul.",
@@ -139,10 +141,11 @@ export const rpaPlatform: ProjectEntry = {
             "Monitoring: a per-module data-freshness API, one shared event log for every RPA, heartbeats, and a Module Health board in the portal.",
             "The RPA home page and a new portal layout (Semesta): an apps drawer, per-module sidebar, search across menus and people, five colour variants, and phone and tablet versions.",
             "Cashier modules: the Tutup Bon page with batched statement uploads and an approval preview, plus vouchers for a second company from one Excel file and a ZIP of transfer proofs.",
-            "An Ocean Export dashboard with a TV mode and vessel schedule tracking, and an AR aging dashboard for management: invoice age, credit limits, and Excel export.",
-            "Backend: cost integrations with the ERP, a cashier voucher module that replaced an old desktop bot, AI document extraction that replaced an n8n workflow, and Playwright browser robots.",
+            "An Ocean Export dashboard with a TV mode and vessel schedule tracking, and an AR aging dashboard for the collection and accounting teams: invoice age, credit limits, and Excel export.",
+            "Backend: cost integrations with the ERP, a cashier voucher module that replaced an old desktop bot, AI document reading that took over from n8n workflows, and Playwright browser robots.",
             "Moved older RPA pages into the portal, and wrote the first version of the RPA chatbot's knowledge base (about 60 files for about 30 modules).",
         ],
+        modules: rpaModules.en,
         flow: [
             { title: "Robots work", description: "Robots run from queues and schedules, then write their results to their own data tables." },
             { title: "Event log", description: "Every robot step goes into one shared event log, alongside the legacy log." },
@@ -219,7 +222,7 @@ export const rpaPlatform: ProjectEntry = {
         ],
         results: [
             "Stopped robots show up on one board, with how long they have been idle against their threshold.",
-            "An old desktop bot and an n8n workflow were replaced by modules inside the platform.",
+            "An old desktop bot was replaced by a module inside the platform, and document reading no longer depends on n8n; for bills of lading, the old workflow is only a fallback.",
             "Vessel schedule changes reach the team through the dashboard and email, without checking carrier websites one by one.",
             "Older RPA pages now live in the same internal portal, with a dark mode and a layout that also works on phones.",
             "The knowledge base I wrote is the RPA chatbot's main reference for what each module means to the business.",

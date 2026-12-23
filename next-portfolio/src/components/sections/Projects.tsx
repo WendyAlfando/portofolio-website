@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, Bot, CircleCheck, ShieldCheck, Sparkles } from "lucide-react"
 import Mockup from "@/components/mockups"
+import ModuleName from "@/components/projects/ModuleName"
 import PageFrame from "@/components/projects/PageFrame"
 import PhoneFrame from "@/components/projects/PhoneFrame"
 import ProjectLinks from "@/components/projects/ProjectLinks"
@@ -8,7 +9,7 @@ import CountUp from "@/components/ui/CountUp"
 import ProcessFlow from "@/components/ui/ProcessFlow"
 import ProjectCard from "@/components/ui/ProjectCard"
 import SectionHeading from "@/components/ui/SectionHeading"
-import { getProject } from "@/content/projects"
+import { getProject, getProjects } from "@/content/projects"
 import type { Dictionary } from "@/content/types"
 import { getAllPosts } from "@/lib/blog"
 import { localePath, type Locale } from "@/lib/i18n"
@@ -41,6 +42,7 @@ export default function Projects({ lang, dict, index, tinted }: { lang: Locale; 
     const cards = projects.automation
     const wideFirst = Boolean(cards[0].comparison)
     const wideLast = (cards.length - Number(wideFirst)) % 2 === 1
+    const platform = getProjects(lang).find((project) => project.modules)
 
     return (
         <section id="projects" aria-labelledby="projects-title" className={sectionClassName(tinted)}>
@@ -206,6 +208,43 @@ export default function Projects({ lang, dict, index, tinted }: { lang: Locale; 
                         )
                     })}
                 </ul>
+
+                {platform?.modules && (
+                    <section
+                        aria-labelledby="modules-title"
+                        className="reveal mt-6 rounded-2xl border border-slate-200 bg-white p-6 md:p-8 dark:border-white/10 dark:bg-white/[0.03]"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                            <h4 id="modules-title" className="text-lg font-semibold text-balance text-slate-900 dark:text-white">
+                                {projects.modulesTitle}
+                            </h4>
+                            <Link
+                                href={localePath(lang, `/projects/${platform.slug}#modules-title`)}
+                                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400"
+                            >
+                                {projects.modulesLink}
+                                <ArrowRight className="size-4" aria-hidden />
+                            </Link>
+                        </div>
+                        <ul className="mt-6 gap-x-8 border-t border-slate-200 pt-6 sm:columns-2 lg:columns-3 dark:border-white/10">
+                            {platform.modules.map((group) => (
+                                <li key={group.title} className="mb-6 break-inside-avoid">
+                                    <p className={labelClass}>{group.title}</p>
+                                    <ul className="mt-2.5 space-y-1.5 text-sm leading-snug text-slate-700 dark:text-slate-300">
+                                        {group.items.map((item) => (
+                                            <li key={item.name} className="flex gap-2">
+                                                <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden />
+                                                <span>
+                                                    <ModuleName item={item} unreleasedLabel={dict.projectPage.unreleased} />
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
 
                 <h3 className="reveal mt-16 flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-white">
                     <ShieldCheck className="size-5 text-blue-500" aria-hidden />

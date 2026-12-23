@@ -1,9 +1,11 @@
 import type { Locale } from "@/lib/i18n"
 import type { ProjectDetail } from "../types"
 import { adoptionBots } from "./adoption-bots"
+import { arAging } from "./ar-aging"
 import { billingCheck } from "./billing-check"
 import { ebupotUploader } from "./ebupot-uploader"
 import { inrecap } from "./inrecap"
+import { lotDocuments } from "./lot-documents"
 import { pondo } from "./pondo"
 import { rpaPlatform } from "./rpa-platform"
 
@@ -11,7 +13,7 @@ import { rpaPlatform } from "./rpa-platform"
 export type ProjectEntry = { slug: string } & Record<Locale, Omit<ProjectDetail, "slug">>
 
 // Same order as the cards on the home page
-const entries: ProjectEntry[] = [inrecap, pondo, rpaPlatform, adoptionBots, ebupotUploader, billingCheck]
+const entries: ProjectEntry[] = [inrecap, pondo, rpaPlatform, lotDocuments, arAging, adoptionBots, ebupotUploader, billingCheck]
 
 export const projectSlugs = entries.map((entry) => entry.slug)
 

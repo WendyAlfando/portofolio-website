@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, CircleCheck, Info, Sparkles } from "lucide-react"
+import ModuleName from "@/components/projects/ModuleName"
 import ProjectLinks from "@/components/projects/ProjectLinks"
 import ShotGallery from "@/components/projects/ShotGallery"
 import CountUp from "@/components/ui/CountUp"
@@ -32,7 +33,7 @@ const labelClass = "text-xs font-semibold tracking-wider text-slate-500 uppercas
 
 function Heading({ id, children }: { id: string; children: React.ReactNode }) {
     return (
-        <h2 id={id} className="font-display text-2xl font-bold tracking-tight text-balance text-slate-900 md:text-3xl dark:text-white">
+        <h2 id={id} className="scroll-mt-24 font-display text-2xl font-bold tracking-tight text-balance text-slate-900 md:text-3xl dark:text-white">
             {children}
         </h2>
     )
@@ -163,6 +164,46 @@ export default async function ProjectPage({ params }: Props) {
                         <CheckList items={project.role} />
                     </section>
                 </div>
+
+                {project.modules && (
+                    <section aria-labelledby="modules-title">
+                        <Heading id="modules-title">{labels.modules}</Heading>
+                        {/* Columns, not a grid: departments differ a lot in length */}
+                        <div className="mt-8 gap-5 md:columns-2">
+                            {project.modules.map((group) => (
+                                <div
+                                    key={group.title}
+                                    className="reveal mb-5 break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]"
+                                >
+                                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{group.title}</h3>
+                                    {group.note && <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{group.note}</p>}
+                                    <dl className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
+                                        {group.items.map((item) => (
+                                            <div key={item.name} className="py-3 last:pb-0">
+                                                <dt className="font-medium text-slate-900 dark:text-white">
+                                                    <ModuleName item={item} unreleasedLabel={labels.unreleased} />
+                                                </dt>
+                                                <dd className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</dd>
+                                                {item.detailSlug && (
+                                                    <dd className="mt-2">
+                                                        <Link
+                                                            href={localePath(lang, `/projects/${item.detailSlug}`)}
+                                                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400"
+                                                        >
+                                                            {dict.projects.detailLink}
+                                                            <span className="sr-only">: {item.name}</span>
+                                                            <ArrowRight className="size-4" aria-hidden />
+                                                        </Link>
+                                                    </dd>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </dl>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
 
                 <section aria-labelledby="flow-title">
                     <Heading id="flow-title">{labels.flow}</Heading>

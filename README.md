@@ -32,6 +32,7 @@ The app lives in [`next-portfolio/`](next-portfolio):
 | `src/content/dictionaries/id.ts`, `en.ts` | All page copy, one file per language |
 | `src/content/profile.ts` | Contact links, CV and certifications (same in every language) |
 | `src/content/projects/*.ts` | One case-study page per project, in both languages |
+| `src/content/projects/rpa-modules.ts` | Every RPA module, by department: names on the home page, one-line explanations on the platform page |
 | `src/content/sections.ts` | Home page sections that are switched off for now |
 | `src/components/mockups/` | Project screens rebuilt in code with dummy data; they scale like screenshots |
 | `src/content/blog/*.md` | Blog posts; frontmatter needs `title`, `date`, `lang`, and optionally `excerpt` and `tags` |

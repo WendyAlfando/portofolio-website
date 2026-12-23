@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { projectSlugs } from "../src/content/projects"
+import { getProject, projectSlugs } from "../src/content/projects"
 import { hiddenSections, isSectionShown } from "../src/content/sections"
 
 const pages = [
@@ -358,6 +358,32 @@ test.describe("projects", () => {
         await expect(page.getByText("±600", { exact: true })).toBeVisible()
     })
 
+    test("every platform module is named on the home page and explained on the platform page", async ({ page }) => {
+        const [groups, translated] = (["id", "en"] as const).map((lang) => getProject(lang, "rpa-platform")?.modules ?? [])
+        const shape = (list: typeof groups) => list.map((group) => group.items.map(({ detailSlug, unreleased }) => ({ detailSlug, unreleased })))
+        expect(shape(translated)).toEqual(shape(groups))
+        const modules = groups.flatMap((group) => group.items)
+        expect(modules.length).toBeGreaterThan(20)
+        // A module that is not open to its users yet says so on both pages
+        const names = modules.map((item) => (item.unreleased ? `${item.name} Belum dirilis` : item.name))
+
+        await page.goto("/id")
+        const panel = page.getByRole("region", { name: "Semua modul RPA yang saya kerjakan" })
+        await expect(panel.locator("li li")).toHaveText(names)
+        await panel.getByRole("link", { name: "Lihat penjelasan tiap modul" }).click()
+        await expect(page).toHaveURL(/\/id\/projects\/rpa-platform#modules-title$/)
+
+        const section = page.getByRole("region", { name: "Modul yang saya kerjakan" })
+        await expect(section.locator("dt")).toHaveText(names)
+        await expect(section.locator("dt + dd")).toHaveText(modules.map((item) => item.description))
+        const linked = modules.flatMap((item) => (item.detailSlug ? [item.detailSlug] : []))
+        expect(linked.length).toBeGreaterThan(0)
+        for (const slug of linked) {
+            expect(projectSlugs).toContain(slug)
+            await expect(section.locator(`a[href="/id/projects/${slug}"]`)).toBeVisible()
+        }
+    })
+
     test("the InRecap page shows the real app screenshots", async ({ page }) => {
         await page.goto("/en/projects/inrecap")
         const shots = page.locator("section[aria-labelledby=shots-title] img")
@@ -372,10 +398,10 @@ test.describe("projects", () => {
         const grid = page.locator("#projects > div > ul").first()
         const widths = await grid.locator(":scope > li").evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().width))
         const full = await grid.evaluate((el) => el.getBoundingClientRect().width)
-        expect(widths).toHaveLength(6)
-        // The analysis card and the video card span both columns; the four between them pair up
-        for (const width of [widths[0], widths[5]]) expect(width).toBeCloseTo(full, 0)
-        for (const width of widths.slice(1, 5)) expect(width).toBeLessThan(full / 2)
+        expect(widths).toHaveLength(8)
+        // The analysis card and the video card span both columns; the six between them pair up
+        for (const width of [widths[0], widths[7]]) expect(width).toBeCloseTo(full, 0)
+        for (const width of widths.slice(1, 7)) expect(width).toBeLessThan(full / 2)
     })
 
     test("InRecap links to the live site and both app stores", async ({ page }) => {

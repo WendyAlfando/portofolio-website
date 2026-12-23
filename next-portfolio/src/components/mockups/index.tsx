@@ -2,6 +2,8 @@ import type { MockupId } from "@/content/types"
 import type { Locale } from "@/lib/i18n"
 import { BillingDashboard, BillingDetail, BillingFill } from "./billing"
 import { AdoptionWorkbook, EbupotRun, ReminderConsole, ReminderEmail } from "./bots"
+import { ArOverLimit, ArOverview } from "./finance"
+import { LotDetail, LotReader } from "./lots"
 import { AdoptionCard, HealthBoard, OeTv, RpaLauncher, TutupBon } from "./platform"
 import { SemestaLayout, VesselChanges } from "./portal"
 import { PondoErd, PondoFlow } from "./pondo"
@@ -19,6 +21,10 @@ const screens: Record<MockupId, (props: { lang: Locale }) => React.ReactNode> = 
     "oe-tv": OeTv,
     "semesta-layout": SemestaLayout,
     "vessel-changes": VesselChanges,
+    "lot-reader": LotReader,
+    "lot-detail": LotDetail,
+    "ar-overview": ArOverview,
+    "ar-over-limit": ArOverLimit,
     "adoption-card": AdoptionCard,
     "adoption-workbook": AdoptionWorkbook,
     "reminder-console": ReminderConsole,

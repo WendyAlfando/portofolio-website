@@ -30,7 +30,7 @@ export const ink = "text-[#181c32]"
 export const muted = "text-[#a1a5b7]"
 export const soft = "text-[#7e8299]"
 
-export function PortalShell({ path, crumb, children }: { path: string; crumb: string; children: React.ReactNode }) {
+export function PortalShell({ path, section = "RPA", crumb, children }: { path: string; section?: string; crumb: string; children: React.ReactNode }) {
     return (
         <BrowserWindow address={`portal.demo/${path}`}>
             <div className="flex items-center gap-3 border-b border-[#e4e6ef] bg-white px-6 py-2.5">
@@ -39,7 +39,7 @@ export function PortalShell({ path, crumb, children }: { path: string; crumb: st
                 </span>
                 <span className={`text-sm font-bold ${ink}`}>Portal Internal</span>
                 <span className={`ml-4 text-xs ${muted}`}>
-                    RPA <span className="mx-1">/</span> <span className={soft}>{crumb}</span>
+                    {section} <span className="mx-1">/</span> <span className={soft}>{crumb}</span>
                 </span>
                 <span className={`ml-auto flex items-center gap-3 ${soft}`}>
                     <Moon className="size-4" />
