@@ -4,6 +4,7 @@ import { Download } from "lucide-react"
 import PrintButton from "@/components/ui/PrintButton"
 import { getDictionary } from "@/content"
 import { certifications, profile } from "@/content/profile"
+import { isCardShown } from "@/content/projects"
 import { formatMonthYear, formatPeriod, isLocale, yearsSince } from "@/lib/i18n"
 import { pageMetadata } from "@/lib/seo"
 import { siteUrl } from "@/lib/site"
@@ -53,7 +54,7 @@ export default async function CvPage({ params }: Props) {
             summary: featured.tagline,
             detail: featured.metrics.map((metric) => `${metric.value} ${metric.label}`).join(" · "),
         },
-        ...[projects.product, ...projects.automation.slice(1)].map((project) => ({
+        ...[projects.product, ...projects.automation.slice(1).filter(isCardShown)].map((project) => ({
             title: project.title,
             summary: project.summary,
             detail: project.metric ? `${project.metric.value} ${project.metric.label}` : "",

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { getProject, projectSlugs } from "../src/content/projects"
+import { getProject, hiddenProjects, projectSlugs } from "../src/content/projects"
 import { hiddenSections, isSectionShown } from "../src/content/sections"
 
 const pages = [
@@ -10,7 +10,7 @@ const pages = [
     "/id/blog/rpa-menghemat-waktu",
     "/en/cv",
     "/id/projects/inrecap",
-    "/en/projects/billing-check",
+    "/en/projects/ar-aging",
 ]
 // The skills section can be switched off in src/content/sections.ts
 const skillsHidden = !isSectionShown("skills")
@@ -324,14 +324,21 @@ test.describe("projects", () => {
         expect(new Set(hrefs)).toEqual(new Set(projectSlugs.map((slug) => `/id/projects/${slug}`)))
     })
 
+    test("hidden projects have no page", async ({ request }) => {
+        for (const slug of hiddenProjects) {
+            expect(projectSlugs).not.toContain(slug)
+            expect((await request.get(`/id/projects/${slug}`)).status(), slug).toBe(404)
+        }
+    })
+
     test("a project page explains the work and labels its dummy screens", async ({ page }) => {
-        await page.goto("/id/projects/billing-check")
-        await expect(page.locator("h1")).toHaveText(/Robot pengecekan billing/)
+        await page.goto("/id/projects/ar-aging")
+        await expect(page.locator("h1")).toHaveText("Monitoring AR aging")
         for (const heading of ["Masalahnya", "Yang saya kerjakan", "Cara kerjanya", "Tampilan", "Keputusan penting", "Hasil"]) {
             await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible()
         }
         const screens = page.locator("figure [role=img]")
-        await expect(screens).toHaveCount(3)
+        await expect(screens).toHaveCount(2)
         for (const label of await screens.evaluateAll((items) => items.map((item) => item.getAttribute("aria-label")))) {
             expect(label?.length).toBeGreaterThan(20)
         }
@@ -358,22 +365,21 @@ test.describe("projects", () => {
         await expect(page.getByText("±600", { exact: true })).toBeVisible()
     })
 
-    test("every platform module is named on the home page and explained on the platform page", async ({ page }) => {
+    test("the selected modules are named on the home page and explained on the platform page", async ({ page }) => {
         const [groups, translated] = (["id", "en"] as const).map((lang) => getProject(lang, "rpa-platform")?.modules ?? [])
-        const shape = (list: typeof groups) => list.map((group) => group.items.map(({ detailSlug, unreleased }) => ({ detailSlug, unreleased })))
+        const shape = (list: typeof groups) => list.map((group) => group.items.map((item) => item.detailSlug ?? ""))
         expect(shape(translated)).toEqual(shape(groups))
         const modules = groups.flatMap((group) => group.items)
-        expect(modules.length).toBeGreaterThan(20)
-        // A module that is not open to its users yet says so on both pages
-        const names = modules.map((item) => (item.unreleased ? `${item.name} Belum dirilis` : item.name))
+        const names = modules.map((item) => item.name)
+        expect(names.length).toBeGreaterThan(0)
 
         await page.goto("/id")
-        const panel = page.getByRole("region", { name: "Semua modul RPA yang saya kerjakan" })
+        const panel = page.getByRole("region", { name: "Modul RPA pilihan" })
         await expect(panel.locator("li li")).toHaveText(names)
         await panel.getByRole("link", { name: "Lihat penjelasan tiap modul" }).click()
         await expect(page).toHaveURL(/\/id\/projects\/rpa-platform#modules-title$/)
 
-        const section = page.getByRole("region", { name: "Modul yang saya kerjakan" })
+        const section = page.getByRole("region", { name: "Modul pilihan" })
         await expect(section.locator("dt")).toHaveText(names)
         await expect(section.locator("dt + dd")).toHaveText(modules.map((item) => item.description))
         const linked = modules.flatMap((item) => (item.detailSlug ? [item.detailSlug] : []))
@@ -398,10 +404,10 @@ test.describe("projects", () => {
         const grid = page.locator("#projects > div > ul").first()
         const widths = await grid.locator(":scope > li").evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().width))
         const full = await grid.evaluate((el) => el.getBoundingClientRect().width)
-        expect(widths).toHaveLength(8)
-        // The analysis card and the video card span both columns; the six between them pair up
-        for (const width of [widths[0], widths[7]]) expect(width).toBeCloseTo(full, 0)
-        for (const width of widths.slice(1, 7)) expect(width).toBeLessThan(full / 2)
+        expect(widths).toHaveLength(5)
+        // The analysis card spans both columns; the four after it pair up
+        expect(widths[0]).toBeCloseTo(full, 0)
+        for (const width of widths.slice(1)) expect(width).toBeLessThan(full / 2)
     })
 
     test("InRecap links to the live site and both app stores", async ({ page }) => {

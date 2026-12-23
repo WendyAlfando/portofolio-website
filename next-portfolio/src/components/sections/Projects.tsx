@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Bot, CircleCheck, ShieldCheck, Sparkles } from "lucide-react"
 import Mockup from "@/components/mockups"
-import ModuleName from "@/components/projects/ModuleName"
 import PageFrame from "@/components/projects/PageFrame"
 import PhoneFrame from "@/components/projects/PhoneFrame"
 import ProjectLinks from "@/components/projects/ProjectLinks"
@@ -9,7 +8,7 @@ import CountUp from "@/components/ui/CountUp"
 import ProcessFlow from "@/components/ui/ProcessFlow"
 import ProjectCard from "@/components/ui/ProjectCard"
 import SectionHeading from "@/components/ui/SectionHeading"
-import { getProject, getProjects } from "@/content/projects"
+import { getProject, getProjects, isCardShown } from "@/content/projects"
 import type { Dictionary } from "@/content/types"
 import { getAllPosts } from "@/lib/blog"
 import { localePath, type Locale } from "@/lib/i18n"
@@ -39,7 +38,7 @@ export default function Projects({ lang, dict, index, tinted }: { lang: Locale; 
         shot.kind === "phone" ? [shot] : [],
     )
     // The before/after card spans both columns; so does the last card when the rest would leave a gap
-    const cards = projects.automation
+    const cards = projects.automation.filter(isCardShown)
     const wideFirst = Boolean(cards[0].comparison)
     const wideLast = (cards.length - Number(wideFirst)) % 2 === 1
     const platform = getProjects(lang).find((project) => project.modules)
@@ -234,9 +233,7 @@ export default function Projects({ lang, dict, index, tinted }: { lang: Locale; 
                                         {group.items.map((item) => (
                                             <li key={item.name} className="flex gap-2">
                                                 <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden />
-                                                <span>
-                                                    <ModuleName item={item} unreleasedLabel={dict.projectPage.unreleased} />
-                                                </span>
+                                                <span>{item.name}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -250,11 +247,11 @@ export default function Projects({ lang, dict, index, tinted }: { lang: Locale; 
                     <ShieldCheck className="size-5 text-blue-500" aria-hidden />
                     {projects.qaTitle}
                 </h3>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="mt-6 grid gap-4 md:grid-cols-3">
                     {projects.qa.map((item, qaIndex) => (
                         <li
                             key={item.title}
-                            style={{ "--i": qaIndex % 4 } as React.CSSProperties}
+                            style={{ "--i": qaIndex % 3 } as React.CSSProperties}
                             className="reveal flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-blue-400/30"
                         >
                             <span className="w-fit rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-white/10 dark:text-slate-300">

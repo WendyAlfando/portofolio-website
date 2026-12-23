@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, CircleCheck, Info, Sparkles } from "lucide-react"
-import ModuleName from "@/components/projects/ModuleName"
 import ProjectLinks from "@/components/projects/ProjectLinks"
 import ShotGallery from "@/components/projects/ShotGallery"
 import CountUp from "@/components/ui/CountUp"
@@ -176,13 +175,10 @@ export default async function ProjectPage({ params }: Props) {
                                     className="reveal mb-5 break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]"
                                 >
                                     <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{group.title}</h3>
-                                    {group.note && <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{group.note}</p>}
                                     <dl className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
                                         {group.items.map((item) => (
                                             <div key={item.name} className="py-3 last:pb-0">
-                                                <dt className="font-medium text-slate-900 dark:text-white">
-                                                    <ModuleName item={item} unreleasedLabel={labels.unreleased} />
-                                                </dt>
+                                                <dt className="font-medium text-slate-900 dark:text-white">{item.name}</dt>
                                                 <dd className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</dd>
                                                 {item.detailSlug && (
                                                     <dd className="mt-2">
